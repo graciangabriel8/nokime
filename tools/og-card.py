@@ -39,7 +39,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" vie
 <text font-family="Fraunces, Georgia, serif" font-size="62" fill="#15170F" letter-spacing="-0.5">
 <tspan x="80" y="232">Cuisiner avec <tspan class="idea">des idées</tspan>,</tspan><tspan x="80" y="306">gérer <tspan class="calm" style="fill:url(#fade1)">sans se prendre</tspan></tspan><tspan x="80" y="380"><tspan class="calm" style="fill:url(#fade2)">la tête</tspan>.</tspan></text>
 <text font-family="IBM Plex Sans, Helvetica, sans-serif" font-size="23" fill="#45483C">
-<tspan x="80" y="470">Copius pour trouver l’inspiration, Jobs pour recruter,</tspan><tspan x="80" y="504">Manager pour savoir si le plat est rentable.</tspan></text>
+<tspan x="80" y="462">Copius pour trouver l’inspiration,</tspan><tspan x="80" y="496">Manager pour savoir si le plat est rentable</tspan><tspan x="80" y="530">et, bientôt, Jobs pour recruter.</tspan></text>
 {drawing("chicken", 770, 150, 290)}{drawing("langoustine", 1000, 50, 170)}{drawing("fraise-des-bois", 1010, 350, 150)}
 <rect x="80" y="576" width="1040" height="1" fill="#E2DFD3"/>
 </g>
