@@ -14,7 +14,8 @@ Prints one line per failure and exits 1 on any.
    catches a planted fake of each kind), and no credential file (*.pem, *.key, .env, config.php) tracked
 6. Instagram queue: social/posts.json, when present, follows the rules tools/ig_post.py posts by (unique ids, known
    accounts, an "at" with a UTC offset, carousels of 2-10 tracked 1080x1350 JPEGs, images of one, reels of one .mp4, a caption of at
-   most 2 200 characters without "#", no caption used twice on one account)
+   most 2 200 characters without "#", no caption used twice on one account), and a scheduled run of tools/ig_post.py
+   starts a due entry's own run and never publishes itself, whether the entry is late or the run waited for it
 """
 import hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
@@ -130,6 +131,20 @@ if (root / "social/posts.json").is_file():
     import ig_post
     _, queue_errors = ig_post.load_queue(ig_post.DiskTree(root), {p.relative_to(root).as_posix() for p in tracked()})
     for msg in queue_errors: fail("social/posts.json: " + msg)
+    # A scheduled run never publishes: it starts the entry's own run. Two runs publishing at one minute posted reels twice.
+    import argparse, datetime
+    did = []
+    ig_post.check_account = ig_post.live_check = ig_post.say = lambda *a: None
+    ig_post.already_up = lambda *a: False
+    ig_post.hand_over = lambda e, at: did.append("started")
+    ig_post.publish = ig_post.containers = ig_post.send = lambda *a: did.append("published")
+    os.environ.update(IG_USER_ID_NOKIME="0", IG_TOKEN_NOKIME="probe-not-a-token")
+    for seconds in (-300, 2):   # an entry 5 min late, then one the run waits for
+        e = {"id": "probe", "account": "nokime.fr", "type": "image", "media": [], "caption": "probe",
+             "at": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=seconds)).isoformat()}
+        ig_post.fresh_queue = lambda: ([e], None)
+        ig_post.run_entry(e, argparse.Namespace(id=None, dry_run=False, until=None), ig_post.Clock(), None)
+    if did != ["started", "started"]: fail("tools/ig_post.py: a scheduled run must start the entry's own run and publish nothing; it did %s" % (did or "nothing"))
 
 for f in failures: print("FAIL " + f)
 print("%d page(s) checked: %s" % (len(pages), "all good" if not failures else "%d failure(s)" % len(failures)))

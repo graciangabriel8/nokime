@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
 """Posts what social/posts.json queues, at the time it queues it. Run by .github/workflows/instagram.yml (stdlib only).
 
-    python3 tools/ig_post.py                  # every entry due within [now - 3 h, now + 5 h 30]: wait for its minute, post it
+    python3 tools/ig_post.py                  # every entry due within [now - 3 h, now + 5 h 30]: wait for its minute, start its own run
     python3 tools/ig_post.py --id <id>        # one entry, at once, whatever its time (a manual run)
+    python3 tools/ig_post.py --id <id> --until 2026-12-01T20:30:00+00:00   # the same, refused once that time has passed (a run a clock started)
     python3 tools/ig_post.py --dry-run        # validation, selection and the live media check; nothing that needs a token
     python3 tools/ig_post.py --dry-run --now 2026-10-15T09:00:00+02:00   # the same with a faked clock
 
 GitHub starts scheduled runs hours late, so a run is started early and holds: it sleeps until each entry's "at" (never
-more than 5 h 30 in all: GitHub kills a job at 6 h whatever the workflow says, and the last 30 min are for posting).
-A scheduled run re-reads social/posts.json from main's tip before each entry and after each wait, and posts an entry
-only if it is still there unchanged; entries added while it holds are picked up. Per entry, in order: credentials for
+more than 5 h 30 in all: GitHub kills a job at 6 h whatever the workflow says).
+A scheduled run re-reads social/posts.json from main's tip before each entry and after each wait, and goes on with an entry
+only if it is still there unchanged; entries added while it holds are picked up. A scheduled run never publishes: at the
+entry's minute it starts that entry's own run (--id, with --until 3 h 30 after its time), because GitHub lets one run per
+entry at a time and two publishing at the same minute posted a reel twice (28 and 29 Nov 2026). Per entry, in order: credentials for
 its account (IG_USER_ID_<ACC> and IG_TOKEN_<ACC>, ACC = NOKIME, JOBS or MANAGER; missing = that entry fails), a check
 that the keys belong to the entry's account, the duplicate guard (the account's latest 50 posts: one with the same
-caption means it is already up), the wait, the live media check (nokime.fr serves each file with the committed bytes
-and content type), the guard again, then the Graph API (a container Meta ends as ERROR or EXPIRED is built again, twice at
-most, 1 min then 3 min later: nothing was published, so no duplicate). A scheduled run also fails for an entry whose time passed
-(up to 7 days back) beyond any start's reach and which is not on its account.
+caption means it is already up), the wait (a scheduled run stops here and starts the entry's own run), the live media
+check (nokime.fr serves each file with the committed bytes and content type), the guard again, then the Graph API, where
+--until is read again just before the publish call, so nothing goes out past it (a container Meta ends as ERROR or EXPIRED is built again, twice at
+most, 1 min then 3 min later: nothing was published, so no duplicate). After a container ERROR or EXPIRED the log gets all Meta
+says about the container and how nokime.fr answers for the files. A scheduled run also fails for an entry whose time passed
+(up to 24 h back) beyond any start's reach and which is not on its account.
 Exit 1 if any entry failed or was missed, or the queue is invalid; an entry that is already up is not a failure.
 The token travels in a POST body (a GET carries it in the query string), and no URL or token is ever printed.
 """
@@ -28,8 +33,9 @@ ACCOUNTS = {"nokime.manager": "MANAGER", "nokime.jobs": "JOBS", "nokime.fr": "NO
 PARIS = zoneinfo.ZoneInfo("Europe/Paris")
 BEFORE, AFTER, MAX_WAIT = 3 * 3600, 19800, 19800   # seconds: how late a run may still post, how far ahead it may wait (5 h 30)
 TOO_LATE = 340 * 60   # seconds into a run after which nothing is published: GitHub kills a job at 360 min
+UNTIL = BEFORE + 1800   # seconds after an entry's time past which a run a clock started must not post it (3 h late at most, 30 min for the run)
 SETTLE = 120       # seconds held after a post (or an attempt), so the next queued run's duplicate guard sees it in the account's list
-MISSED = 7 * 86400  # seconds back a scheduled run looks for entries no start reached
+MISSED = 86400     # seconds back a scheduled run looks for entries no start reached: a day of red runs, not a week that hides the next miss
 UA = "nokime-ig-post"
 KEYS = {"id", "account", "at", "type", "media", "cover", "caption"}
 ID = re.compile(r"[a-z0-9][a-z0-9._-]*")
@@ -208,8 +214,25 @@ def wait_ready(cid, token, what):   # Meta: ask once a minute, five minutes at m
         d = graph("GET", cid, {"fields": "status_code,status"}, token, what + " status")
         say("%s container %s: %s (check %d/6)" % (what, cid, d.get("status_code") or "no status", i))
         if d.get("status_code") == "FINISHED": return
-        if d.get("status_code") in ("ERROR", "EXPIRED"): raise ContainerError("%s container ended as %s: %s" % (what, d["status_code"], d.get("status", "")))
+        if d.get("status_code") in ("ERROR", "EXPIRED"):
+            detail(cid, token)
+            raise ContainerError("%s container ended as %s: %s" % (what, d["status_code"], d.get("status", "")))
     raise Fail("%s container still not ready after five minutes" % what)
+
+def detail(cid, token):
+    """For the log only, once Meta gave up on a container (ERROR or EXPIRED): everything it says about it (status alone has read « ERROR »). Never raises."""
+    for fields in ("id,status_code,status,copyright_check_status", "video_status"):   # the second is documented for resumable uploads only: asked apart, so a refusal costs nothing
+        try: say("container %s as Meta reports it: %s" % (cid, json.dumps(graph("GET", cid, {"fields": fields}, token, "container detail (%s)" % fields))[:900]), "warning")
+        except Fail as f: say(str(f), "warning")
+
+def site_headers(entry):
+    """For the log only, after a container ERROR: how nokime.fr answers for the entry's files. Never raises."""
+    for m in entry["media"] + ([entry["cover"]] if entry.get("cover") else []):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(SITE + m, method="HEAD", headers={"User-Agent": UA}), timeout=30) as r:
+                say("site headers: %s -> %s %s" % (m, r.status, "; ".join("%s: %s" % (k, r.headers[k]) for k in
+                    ("Content-Type", "Content-Length", "Accept-Ranges", "Content-Encoding", "Last-Modified", "Cache-Control") if r.headers.get(k))))
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as x: say("site headers: %s -> %s" % (m, getattr(x, "reason", x)), "warning")
 
 def captions_up(uid, token):
     """The account's latest 50 captions, compared loosely: one call."""
@@ -227,22 +250,25 @@ def check_account(entry, uid, token, suf):
 
 published_attempt = False   # set just before media_publish: from then on the post may be live, whatever comes back
 
-def too_late(clock):
+def too_late(clock, until=None):
+    """Fail when publishing now would be unsafe (the 6 h job limit) or past the time a clock gave this run (until)."""
     if clock.elapsed() > TOO_LATE: raise Fail("too close to the 6 h job limit to publish safely; the next start posts it")
+    if until and clock.now() > until: raise Fail("a clock started this run and it runs past %s Paris: not posted at this hour; run it by id" % paris(until))
 
 RETRY_PAUSES = (60, 180)   # seconds before a new container: Meta's container ERROR on a reel has cleared on a later try with the same files
 
-def publish(entry, uid, token, clock):
+def publish(entry, uid, token, clock, until=None):
     """Builds the containers (again, up to twice, after a container ERROR: nothing was published, so no duplicate), then publishes.
     True once published; False if, after a retry, the duplicate guard finds it already up."""
     for attempt, pause in enumerate(RETRY_PAUSES + (None,), 1):
         try: parent = containers(entry, uid, token); break
         except ContainerError as x:
+            if attempt == 1: site_headers(entry)
             if pause is None: raise
             say("%s: %s; a new container in %d min (attempt %d/%d)" % (entry["id"], x, pause // 60, attempt + 1, len(RETRY_PAUSES) + 1), "warning")
             time.sleep(pause)
-            too_late(clock)
-    too_late(clock)   # the containers took time too
+            too_late(clock, until)
+    too_late(clock, until)   # the containers took time too: the last check before the publish call
     if attempt > 1 and already_up(entry, uid, token):   # the retries took minutes: a manual run may have posted it meanwhile
         say("%s: already up after the retries, nothing to do" % entry["id"], "notice"); return False
     send(entry, uid, token, parent)
@@ -298,13 +324,22 @@ def fresh_queue():
 
 # ---- one entry --------------------------------------------------------------------------------------------------
 
+def hand_over(e, at):
+    """Starts the entry's own run (--id, in the entry's lane) with the time past which it must not post, or Fail."""
+    until = (at + datetime.timedelta(seconds=UNTIL)).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
+    try: r = subprocess.run(["gh", "workflow", "run", "instagram.yml", "--ref", "main", "-f", "id=" + e["id"], "-f", "until=" + until],
+                            cwd=str(root), capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as x: raise Fail("could not start the entry's own run (%s); the next start tries again" % type(x).__name__)
+    if r.returncode: raise Fail("could not start the entry's own run (%s); the next start tries again" % (r.stderr.strip().splitlines() or ["gh failed"])[-1][:200])
+    say("%s: its own run is started (Instagram post %s), and that run posts it" % (e["id"], e["id"]))
+
 def creds(suf):
     uid, token = os.environ.get("IG_USER_ID_" + suf, "").strip(), os.environ.get("IG_TOKEN_" + suf, "").strip()
     if token: _secret.add(token)
     return uid, token
 
 def run_entry(e, args, clock, tree):
-    """Returns "posted", "skipped" or "dry"; raises Fail. tree: where the entry's files are read from."""
+    """Returns "posted", "started" (a scheduled run: the entry's own run posts it), "skipped" or "dry"; raises Fail. tree: where the entry's files are read from."""
     suf = ACCOUNTS[e["account"]]
     uid, token = creds(suf)
     have = bool(uid and token)
@@ -314,7 +349,7 @@ def run_entry(e, args, clock, tree):
     wait, late = max(0, int((at - now).total_seconds())), int((now - at).total_seconds())
     say("%s (%s, %s) for %s at %s Paris" % (e["id"], e["type"], e["account"], at.astimezone(datetime.timezone.utc).strftime("%F %H:%MZ"), paris(at)))
     if late > 900 and not args.id:
-        say("%s: %d min late (the run started late); %s now" % (e["id"], late // 60, "a real run would post" if args.dry_run else "posting"), "warning")
+        say("%s: %d min late (the run started late); %s now" % (e["id"], late // 60, "a real run would post" if args.dry_run else "going on"), "warning")
     if not have:
         if not args.dry_run: raise Fail("IG_USER_ID_%s and IG_TOKEN_%s are not both set: no credentials for %s" % (suf, suf, e["account"]))
         say("%s: IG_USER_ID_%s / IG_TOKEN_%s not set; a real run would fail this entry" % (e["id"], suf, suf), "warning")
@@ -331,17 +366,22 @@ def run_entry(e, args, clock, tree):
         queue, tree = fresh_queue()   # the wait was long: the entry may have been changed or taken out of the queue meanwhile
         if next((x for x in queue if x["id"] == e["id"]), None) != e:
             say("%s: changed or removed after this run started, not posted" % e["id"], "notice"); return "skipped"
+        if already_up(e, uid, token):   # the wait was long: the Mac's clock or a manual run may have posted it meanwhile
+            say("%s: already up, nothing to do" % e["id"], "notice"); return "skipped"
+    if scheduled:
+        hand_over(e, at); return "started"
     for m in e["media"] + ([e["cover"]] if e.get("cover") else []):
         live_check(tree, m, "video/mp4" if m.endswith(".mp4") else "image/jpeg", 1 if args.dry_run else 5)
     if args.dry_run:
         say("%s: dry run, no call to Instagram" % e["id"]); return "dry"
-    too_late(clock)
-    if already_up(e, uid, token):   # again: a manual run may have gone out while this one waited
+    until = parse_at(args.until) if args.until else None
+    too_late(clock, until)
+    if already_up(e, uid, token):   # again: another run may have gone out during the media check
         say("%s: already up, nothing to do" % e["id"], "notice"); return "skipped"
-    return "posted" if publish(e, uid, token, clock) else "skipped"
+    return "posted" if publish(e, uid, token, clock, until) else "skipped"
 
 def missed(queue, clock, args):
-    """Entries whose time passed beyond any start's reach (up to 7 days back) and which are not on their account: reported, and counted."""
+    """Entries whose time passed beyond any start's reach (up to 24 h back) and which are not on their account: reported, and counted."""
     now, count, up = clock.now(), 0, {}
     stale = sorted((e for e in queue if now - datetime.timedelta(seconds=MISSED) <= parse_at(e["at"]) < now - datetime.timedelta(seconds=BEFORE)),
                    key=lambda e: parse_at(e["at"]))
@@ -367,10 +407,14 @@ def main(argv):
     ap.add_argument("--dry-run", action="store_true", help="validate, select and check the live media; no call that needs a token")
     ap.add_argument("--now", help="fake the clock: an ISO time with a UTC offset (dry run only)")
     ap.add_argument("--id", help="post this entry at once, whatever its time")
+    ap.add_argument("--until", help="with --id: do not post once this time has passed (an ISO time with a UTC offset)")
     args = ap.parse_args(argv)
     if args.now and not args.dry_run: ap.error("--now fakes the clock and is only for --dry-run")
     try: start = parse_at(args.now) if args.now else None
     except ValueError as err: ap.error("--now: %s" % err)
+    if args.until and not args.id: ap.error("--until goes with --id")
+    try: args.until and parse_at(args.until)
+    except ValueError as err: ap.error("--until: %s" % err)
     for suf in ACCOUNTS.values(): creds(suf)
     tree = DiskTree(root)
     queue, errs = load_queue(tree)

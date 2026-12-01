@@ -17,7 +17,7 @@ Nothing is posted unless an entry you approved sits in `posts.json`.
 
 ## When it posts
 
-At the `at` minute, from the 15:30 and 18:00 Paris slots: the workflow starts early (GitHub starts it hours late anyway), waits for each entry's minute and posts it. A run can post an entry that is up to 5 h 30 ahead of its start or up to 3 hours behind it. Another time of day may fall outside every start. A run reads the queue from main again before each entry and after each wait, so an entry you remove or change is not posted in its old form (a changed one is posted by a later start). A run that starts late says how many minutes late a post went out. To post one entry right now: Actions, "Instagram posts", Run workflow, give its `id`. "Dry run" validates and shows what is due, and posts nothing.
+At the `at` minute. Two clocks start an entry's run. The first is a job on Gabriel's Mac (every 10 min from 15:00 to 21:00 Paris; `~/Projets/nokime-entreprise/social/ontime/nokime-ontime.py`): it starts each due entry by `id`, up to 3 hours late, and again if that run failed (3 starts at most). The second is the workflow's own schedule, every 2 hours: GitHub starts it hours late, so a start waits for each entry's minute and then starts that entry's run too. A scheduled start can take an entry that is up to 5 h 30 ahead of it or up to 3 hours behind it. Only a run by `id` publishes, and GitHub runs one at a time per entry, so two starts of the same entry never post it twice. A run reads the queue from main again before each entry and after each wait, so an entry you remove or change is not posted in its old form (a changed one is posted by a later start). An entry edited after it went out is a new post to the duplicate check: change a caption on Instagram, not in the queue. To post one entry right now: Actions, "Instagram posts", Run workflow, give its `id`. "Dry run" validates and shows what is due, and posts nothing.
 
 ## Failure messages
 
@@ -27,10 +27,14 @@ At the `at` minute, from the 15:30 and 18:00 Paris slots: the workflow starts ea
 - `not posting blind`: Instagram's list of the account's posts could not be read, so the duplicate check could not run. The next start retries.
 - `Instagram refused ...`: Instagram's own error text follows (an expired token and a picture of the wrong size are the usual ones).
 - `it may have gone out`: the publish call got no clear answer. Look at the account before running it again.
-- `missed its window`: an entry's time passed, up to 7 days ago, and no start reached it; it is not on the account. The run fails so GitHub emails you. Run it by `id`, or remove the entry.
+- `missed its window`: an entry's time passed, up to 24 hours ago, and no start reached it; it is not on the account. The run fails so GitHub emails you. Run it by `id`, or remove the entry.
 - `keys belong to @...`: the token stored under that account's name is another account's. Nothing was posted; store that account's own key under its name.
 - `changed or removed after this run started`: the entry was edited or taken out of the queue while the run held. Not an error.
 - `too close to the 6 h job limit`: the run waited too long to publish safely; the next start posts it.
+- `a clock started this run and it runs past ...`: a run started by a clock reached the publish step more than 3 h 30 after the entry's time, so it posted nothing rather than post in the night. Run it by `id` when you want it out.
+- `could not start the entry's own run`: a scheduled start could not start the run that posts. The Mac's clock or the next scheduled start does it.
+
+Do not cancel an "Instagram post ..." run in the two minutes after it published: the wait is what lets the next run see the post.
 
 ## Keys
 

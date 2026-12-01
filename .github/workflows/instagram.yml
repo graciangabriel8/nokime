@@ -1,18 +1,24 @@
 # Posts what social/posts.json queues, at the minute it queues it (tools/ig_post.py; social/README.md says how).
 # GitHub starts scheduled runs hours late (the Copius repository saw 3 to 6 h 36), so a run is started early and
-# holds: tools/ig_post.py posts every entry due within 3 h back and 5 h 30 ahead of its start, sleeping until each one's
-# minute (GitHub kills a job at 360 min whatever timeout-minutes says, so the hold stops at 330 and nothing is
-# published after 340). A run needs a start between 5 h 30 before an entry's time and 3 h after it. The slots are 15:30 and 18:00 in
-# Paris (13:30 or 14:30 and 16:00 or 17:00 UTC, summer or winter); a time outside them may find no start in reach.
+# holds: tools/ig_post.py takes every entry due within 3 h back and 5 h 30 ahead of its start, sleeping until each one's
+# minute (GitHub kills a job at 360 min whatever timeout-minutes says, so the hold stops at 330). An entry needs a
+# start between 5 h 30 before its time and 3 h after it.
+# Since 23 Nov 2026 GitHub has started this repository's scheduled runs 8 to 12 h late, so three morning starts all
+# landed in the evening, past the 15:30 slot: the starts are now spread over the day, every 2 h, and whichever lands
+# in an entry's reach takes it. They are the net: the on-time clock is the launchd job on Gabriel's Mac, which starts
+# each due entry by id (a manual run, named after its entry so that job can read how it ended).
+# A scheduled run never publishes. At the entry's minute it starts that entry's own run, the same manual run by id,
+# so everything that publishes an entry sits in that entry's lane, one at a time. Before, a holding scheduled run and
+# the Mac's run both published at the same minute: two reels went out twice (28 and 29 Nov 2026).
 # Off the top of the hour, which GitHub delays most. A start that finds nothing due ends in seconds, and the starts
-# overlap on purpose: a later one queues behind a holding one and posts what it left, or finds it already up.
+# overlap on purpose: a later one queues behind a holding one and takes what it left, or finds it already up.
 # Every day, not weekdays only: an entry is the gate, and a weekend entry must not wait for Monday unseen.
 name: Instagram posts
+# A real run by id only: a dry run with an id posts nothing, and its success must not read as the entry's.
+run-name: "${{ inputs.id && !inputs.dry_run && format('Instagram post {0}', inputs.id) || 'Instagram posts' }}"
 on:
   schedule:
-    - cron: "40 7 * * *"
-    - cron: "40 9 * * *"
-    - cron: "40 11 * * *"
+    - cron: "40 */2 * * *"
   workflow_dispatch:          # by hand: one entry at once (id), or a dry run of what is due
     inputs:
       dry_run:
@@ -22,24 +28,33 @@ on:
       id:
         description: "Post the entry with this id at once, whatever its time (required unless dry run)"
         required: false
+      until:
+        description: "Set by the clocks, leave empty by hand: an ISO time with a UTC offset after which the run must not post"
+        required: false
 concurrency:
-  # Scheduled starts queue in one lane (GitHub keeps one running and one waiting, the newest); a manual run has a lane
-  # per entry id, so it never waits hours behind a holding start and two ids never cancel each other. The duplicate
-  # guard, run before the wait and again before publishing, covers a manual run overlapping a scheduled one.
-  group: instagram-posts-${{ github.event_name == 'schedule' && 'cron' || format('manual-{0}', inputs.id) }}
+  # Scheduled starts queue in one lane (GitHub keeps one running and one waiting, the newest); a run by id has a lane
+  # per entry id, so it never waits hours behind a holding start and two ids never cancel each other. Only runs by id
+  # publish, so two starts of one entry (the Mac's, a scheduled run's, a relaunch) run one after the other: the first
+  # holds 2 min after posting and the second's duplicate guard then finds the post. Cancelling a run within those
+  # 2 min lets the next one start before the post shows in the account's list. A dry run has a lane of its own:
+  # GitHub keeps one waiting run per lane, and a dry run must never push a real one out of it.
+  group: instagram-posts-${{ github.event_name == 'schedule' && 'cron' || format('manual-{0}{1}', inputs.id, inputs.dry_run && '-dry' || '') }}
   cancel-in-progress: false
 permissions:
   contents: read
+  actions: write   # a scheduled run starts each entry's own run (gh workflow run), nothing else
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 360      # GitHub's own ceiling: 5 h 30 of holding at most, then 30 min for the posting itself
+    timeout-minutes: 360      # GitHub's own ceiling: a scheduled run holds 5 h 30 at most
     steps:
       - uses: actions/checkout@v4
       - name: Post what is due
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           ENTRY_ID: ${{ inputs.id }}
+          UNTIL: ${{ inputs.until }}
+          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           IG_USER_ID_NOKIME: ${{ secrets.IG_USER_ID_NOKIME }}
           IG_TOKEN_NOKIME: ${{ secrets.IG_TOKEN_NOKIME }}
@@ -52,8 +67,9 @@ jobs:
           args=()
           if [ "${DRY_RUN:-}" = "true" ]; then args+=(--dry-run); fi
           if [ -n "${ENTRY_ID:-}" ]; then args+=(--id "$ENTRY_ID"); fi
-          # A manual run without an id would wait for the same minutes as the scheduled run and race it.
+          if [ -n "${ENTRY_ID:-}" ] && [ -n "${UNTIL:-}" ]; then args+=(--until "$UNTIL"); fi
+          # A manual run without an id would hold like a scheduled run, for nothing: only a run by id posts.
           if [ "$EVENT" = "workflow_dispatch" ] && [ "${DRY_RUN:-}" != "true" ] && [ -z "${ENTRY_ID:-}" ]; then
-            echo "::error::a manual run needs an entry id (or dry run); the schedule posts what is due"; exit 1
+            echo "::error::a manual run needs an entry id (or dry run)"; exit 1
           fi
           python3 tools/ig_post.py ${args[@]+"${args[@]}"}
