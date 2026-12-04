@@ -1103,5 +1103,16 @@
   ],
   "cover": "social/2026-12-07-nokime-marge-euros-cover.jpg",
   "caption": "Le plat au meilleur ratio vous rapporte le plus ?\nPas forcément : regardez aussi la marge en euros. Manager montre les deux, plat par plat.\nmanager.nokime.fr"
+ },
+ {
+  "id": "2026-12-04-manager-premier-hiver",
+  "account": "nokime.manager",
+  "at": "2026-12-09T18:00:00+01:00",
+  "type": "reel",
+  "media": [
+   "social/2026-12-04-manager-premier-hiver.mp4"
+  ],
+  "cover": "social/2026-12-04-manager-premier-hiver-cover.jpg",
+  "caption": "Votre carte, faite à × 3,5 ?\nLe coefficient ne sait rien de votre loyer, de votre équipe ni de vos charges.\nDans Manager, vous entrez les chiffres d’un mois normal et vos fiches : chaque plat a son prix. Calculé une fois, bien.\nmanager.nokime.fr"
  }
 ]
