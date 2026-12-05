@@ -621,17 +621,6 @@
   "caption": "160 g de filet dans l’assiette. Combien de poisson à acheter ?\nÀ 45 % de rendement, 356 g de poisson entier. Dans Manager, vous entrez le rendement de chaque produit, et le coût du plat suit.\nmanager.nokime.fr"
  },
  {
-  "id": "2026-11-23-manager-lecon-10",
-  "account": "nokime.manager",
-  "at": "2026-12-05T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-11-23-manager-lecon-10.mp4"
-  ],
-  "cover": "social/2026-11-23-manager-lecon-10-cover.jpg",
-  "caption": "Les bases de la gestion · Leçon 10 : Réception, le RevPAR.\nDeux hôtels, deux stratégies, le même chiffre."
- },
- {
   "id": "2026-11-23-nokime-endive",
   "account": "nokime.fr",
   "at": "2026-11-23T18:00:00+01:00",
@@ -641,17 +630,6 @@
   ],
   "cover": "social/2026-11-23-nokime-endive-cover.jpg",
   "caption": "Une caisse d’endives. À part en salade, on en fait quoi ?\nNoix, bleu, orange : ce que Copius propose avec l’endive. Elle est de saison d’octobre à mars.\ncopius.fr"
- },
- {
-  "id": "2026-11-23-manager-lecon-11",
-  "account": "nokime.manager",
-  "at": "2026-12-06T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-11-23-manager-lecon-11.mp4"
-  ],
-  "cover": "social/2026-11-23-manager-lecon-11-cover.jpg",
-  "caption": "Les bases de la gestion · Leçon 11 : Étages, le coût par chambre.\nUne facture qui monte, ce n’est pas toujours un coût qui monte."
  },
  {
   "id": "2026-11-24-nokime-oyster",
@@ -751,17 +729,6 @@
   ],
   "cover": "social/2026-11-26-nokime-jerusalem-artichoke-cover.jpg",
   "caption": "Du topinambour au menu du jour. Avec quoi ?\nNoisette, châtaigne, persil : ce que Copius propose avec le topinambour.\ncopius.fr"
- },
- {
-  "id": "2026-11-26-manager-lecon-16",
-  "account": "nokime.manager",
-  "at": "2026-12-07T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-11-26-manager-lecon-16.mp4"
-  ],
-  "cover": "social/2026-11-26-manager-lecon-16-cover.jpg",
-  "caption": "Les bases de la gestion · Leçon 16 : Bar, le coût par dose.\nUne bouteille de sirop se compte dose par dose, comme un ingrédient."
  },
  {
   "id": "2026-11-26-nokime-produits-chers",
@@ -928,7 +895,7 @@
   "cover": "social/2026-12-01-manager-lecon-24-cover.jpg",
   "caption": "Les bases de la gestion · Leçon 24 : Économat, le stock moyen.\nUn seul inventaire peut tromper : prenez la moyenne de deux."
  },
-{
+ {
   "id": "2026-12-01-manager-lecon-25",
   "account": "nokime.manager",
   "at": "2026-12-03T18:00:00+01:00",
@@ -939,7 +906,7 @@
   "cover": "social/2026-12-01-manager-lecon-25-cover.jpg",
   "caption": "Les bases de la gestion · Leçon 25 : Cuisine, le coût du gaspillage.\nCe qui part à la poubelle, vous l’avez déjà payé."
  },
-{
+ {
   "id": "2026-12-02-manager-lecon-26",
   "account": "nokime.manager",
   "at": "2026-12-04T18:00:00+01:00",
@@ -951,17 +918,6 @@
   "caption": "Les bases de la gestion · Leçon 26 : Salle, la rotation des tables.\nLa rotation se compte service par service, sur les sièges."
  },
  {
-  "id": "2026-11-30-nokime-parsnip",
-  "account": "nokime.fr",
-  "at": "2026-12-14T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-11-30-nokime-parsnip.mp4"
-  ],
-  "cover": "social/2026-11-30-nokime-parsnip-cover.jpg",
-  "caption": "Des panais à la livraison. On les cuisine comment ?\nMiel, thym, muscade : ce que Copius propose avec le panais. Il est de saison d’octobre à mars.\ncopius.fr"
- },
-{
   "id": "2026-12-01-nokime-pdf",
   "account": "nokime.fr",
   "at": "2026-12-01T18:00:00+01:00",
@@ -972,7 +928,7 @@
   "cover": "social/2026-12-01-nokime-pdf-cover.jpg",
   "caption": "Vos fiches techniques sont en PDF ?\nManager lit les PDF faits avec Word ou Excel. Pour un scan ou une photo, collez plutôt le tableau.\nmanager.nokime.fr"
  },
-{
+ {
   "id": "2026-12-01-nokime-alerte",
   "account": "nokime.fr",
   "at": "2026-12-02T18:00:00+01:00",
@@ -983,7 +939,7 @@
   "cover": "social/2026-12-01-nokime-alerte-cover.jpg",
   "caption": "Le beurre augmente. Quels plats en souffrent ?\nTapez le nouveau prix d’achat dans Manager : il vous dit quels plats passent sous le plancher.\nmanager.nokime.fr"
  },
-{
+ {
   "id": "2026-12-02-nokime-persimmon",
   "account": "nokime.fr",
   "at": "2026-12-03T18:00:00+01:00",
@@ -994,7 +950,7 @@
   "cover": "social/2026-12-02-nokime-persimmon-cover.jpg",
   "caption": "Des kakis bien mûrs. Sucré ou salé ?\nCannelle, vanille, orange : ce que Copius propose avec le kaki. Il est de saison d’octobre à décembre.\ncopius.fr"
  },
-{
+ {
   "id": "2026-12-02-nokime-red-cabbage",
   "account": "nokime.fr",
   "at": "2026-12-04T18:00:00+01:00",
@@ -1004,115 +960,5 @@
   ],
   "cover": "social/2026-12-02-nokime-red-cabbage-cover.jpg",
   "caption": "Du chou rouge pour la semaine. Avec quoi ?\nPomme, genièvre, châtaigne : ce que Copius propose avec le chou rouge.\ncopius.fr"
- },
-{
-  "id": "2026-12-03-nokime-menu-fetes",
-  "account": "nokime.fr",
-  "at": "2026-12-05T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-03-nokime-menu-fetes.mp4"
-  ],
-  "cover": "social/2026-12-03-nokime-menu-fetes-cover.jpg",
-  "caption": "Le menu de fêtes est prêt. Il est chiffré ?\nDans Manager, chaque plat a son coût et son plancher, et le tableau des allergènes sort pour ce menu seulement.\nmanager.nokime.fr"
- },
-{
-  "id": "2026-12-03-nokime-premier-plat",
-  "account": "nokime.fr",
-  "at": "2026-12-06T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-03-nokime-premier-plat.mp4"
-  ],
-  "cover": "social/2026-12-03-nokime-premier-plat-cover.jpg",
-  "caption": "Manager, ouvert pour la première fois. Par où commencer ?\n« Chiffrer mon premier plat » : trois étapes, et votre premier plat est chiffré avec vos prix.\nmanager.nokime.fr"
- },
-{
-  "id": "2026-12-04-nokime-mandarin",
-  "account": "nokime.fr",
-  "at": "2026-12-07T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-04-nokime-mandarin.mp4"
-  ],
-  "cover": "social/2026-12-04-nokime-mandarin-cover.jpg",
-  "caption": "Des mandarines plein le cageot. Un dessert ?\nChocolat noir, badiane, gingembre : ce que Copius propose avec la mandarine. Elle est de saison de novembre à février.\ncopius.fr"
- },
-{
-  "id": "2026-12-04-nokime-cod",
-  "account": "nokime.fr",
-  "at": "2026-12-08T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-04-nokime-cod.mp4"
-  ],
-  "cover": "social/2026-12-04-nokime-cod-cover.jpg",
-  "caption": "Du cabillaud au menu du jour. Avec quoi ?\nPoireau, câpres, safran : ce que Copius propose avec le cabillaud.\ncopius.fr"
- },
-{
-  "id": "2026-12-05-nokime-argot",
-  "account": "nokime.fr",
-  "at": "2026-12-09T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-05-nokime-argot.mp4"
-  ],
-  "cover": "social/2026-12-05-nokime-argot-cover.jpg",
-  "caption": "« Poudre d’amande », « amandes en poudre » : c’est pareil ?\nManager lit vos fiches avec vos mots de cuisine. Quand il hésite, il marque « à vérifier ».\nmanager.nokime.fr"
- },
-{
-  "id": "2026-12-05-nokime-mise-en-place",
-  "account": "nokime.fr",
-  "at": "2026-12-10T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-05-nokime-mise-en-place.mp4"
-  ],
-  "cover": "social/2026-12-05-nokime-mise-en-place-cover.jpg",
-  "caption": "Pas le temps de tout saisir ?\nAvec Manager, la mise en place est offerte : envoyez vos fiches et vos prix d’achat.\nmanager.nokime.fr"
- },
-{
-  "id": "2026-12-06-nokime-capon",
-  "account": "nokime.fr",
-  "at": "2026-12-11T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-06-nokime-capon.mp4"
-  ],
-  "cover": "social/2026-12-06-nokime-capon-cover.jpg",
-  "caption": "Chapon pour Noël. On le sert avec quoi ?\nChâtaigne, truffe, échalote : ce que Copius propose avec le chapon.\ncopius.fr"
- },
-{
-  "id": "2026-12-06-nokime-celeriac",
-  "account": "nokime.fr",
-  "at": "2026-12-12T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-06-nokime-celeriac.mp4"
-  ],
-  "cover": "social/2026-12-06-nokime-celeriac-cover.jpg",
-  "caption": "Un céleri-rave entier. On en fait quoi ?\nPomme, moutarde, truffe : ce que Copius propose avec le céleri-rave. Il est de saison de septembre à mars.\ncopius.fr"
- },
-{
-  "id": "2026-12-07-nokime-marge-euros",
-  "account": "nokime.fr",
-  "at": "2026-12-13T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-07-nokime-marge-euros.mp4"
-  ],
-  "cover": "social/2026-12-07-nokime-marge-euros-cover.jpg",
-  "caption": "Le plat au meilleur ratio vous rapporte le plus ?\nPas forcément : regardez aussi la marge en euros. Manager montre les deux, plat par plat.\nmanager.nokime.fr"
- },
- {
-  "id": "2026-12-04-manager-premier-hiver",
-  "account": "nokime.manager",
-  "at": "2026-12-09T18:00:00+01:00",
-  "type": "reel",
-  "media": [
-   "social/2026-12-04-manager-premier-hiver.mp4"
-  ],
-  "cover": "social/2026-12-04-manager-premier-hiver-cover.jpg",
-  "caption": "Votre carte, faite à × 3,5 ?\nLe coefficient ne sait rien de votre loyer, de votre équipe ni de vos charges.\nDans Manager, vous entrez les chiffres d’un mois normal et vos fiches : chaque plat a son prix. Calculé une fois, bien.\nmanager.nokime.fr"
  }
 ]
