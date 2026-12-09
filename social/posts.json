@@ -960,5 +960,60 @@
   ],
   "cover": "social/2026-12-02-nokime-red-cabbage-cover.jpg",
   "caption": "Du chou rouge pour la semaine. Avec quoi ?\nPomme, genièvre, châtaigne : ce que Copius propose avec le chou rouge.\ncopius.fr"
+ },
+ {
+  "id": "2026-12-09-manager-24-euros",
+  "account": "nokime.manager",
+  "at": "2026-12-09T12:00:00+01:00",
+  "type": "reel",
+  "media": [
+   "social/2026-12-09-manager-24-euros.mp4"
+  ],
+  "cover": "social/2026-12-09-manager-24-euros-cover.jpg",
+  "caption": "Une assiette à 24 €. Il vous reste combien ?\n\nAu restaurant d’exemple : 1,78 € par assiette, une fois payés les produits, l’équipe et les charges. Sur vos plats à vous, Manager vous le dit plat par plat, avant le service.\n\nmanager.nokime.fr"
+ },
+ {
+  "id": "2026-12-09-manager-noix",
+  "account": "nokime.manager",
+  "at": "2026-12-11T18:00:00+01:00",
+  "type": "reel",
+  "media": [
+   "social/2026-12-09-manager-noix.mp4"
+  ],
+  "cover": "social/2026-12-09-manager-noix-cover.jpg",
+  "caption": "« Il y a des noix dedans ? » En plein service, vous répondez de tête ?\n\nDans Manager, les allergènes suivent les produits. Le tableau des 14 allergènes se fait avec vos vrais plats, s’imprime daté, et refuse d’imprimer tant qu’un produit reste à vérifier.\n\nmanager.nokime.fr"
+ },
+ {
+  "id": "2026-12-09-manager-salle-pleine",
+  "account": "nokime.manager",
+  "at": "2026-12-13T18:00:00+01:00",
+  "type": "reel",
+  "media": [
+   "social/2026-12-09-manager-salle-pleine.mp4"
+  ],
+  "cover": "social/2026-12-09-manager-salle-pleine-cover.jpg",
+  "caption": "Vendredi soir, la salle est pleine. Mais le mois, il paie ?\n\nManager part de vos couverts et de votre ticket moyen. Il montre si le mois passe au-dessus de ce qu’il faut, et combien de couverts il faut dans le mois pour être à zéro.\n\nmanager.nokime.fr"
+ },
+ {
+  "id": "2026-12-09-manager-fiche",
+  "account": "nokime.manager",
+  "at": "2026-12-15T18:00:00+01:00",
+  "type": "reel",
+  "media": [
+   "social/2026-12-09-manager-fiche.mp4"
+  ],
+  "cover": "social/2026-12-09-manager-fiche-cover.jpg",
+  "caption": "Votre fiche technique, elle est où ? Classeur, torchon, ou dans votre tête ?\n\nDans Manager, importez la photo ou le scan de la fiche : il remplit les lignes. Chaque ligne lue est marquée « à vérifier », puis la fiche s’imprime.\n\nmanager.nokime.fr"
+ },
+ {
+  "id": "2026-12-09-manager-plat-qui-traine",
+  "account": "nokime.manager",
+  "at": "2026-12-17T18:00:00+01:00",
+  "type": "reel",
+  "media": [
+   "social/2026-12-09-manager-plat-qui-traine.mp4"
+  ],
+  "cover": "social/2026-12-09-manager-plat-qui-traine-cover.jpg",
+  "caption": "Sur votre carte, un plat ne paie peut-être pas sa part. Vous savez lequel ?\n\nLe plancher, c’est le prix sous lequel un plat ne paie plus sa part. Manager met chaque plat face au sien : ce qui paie, et ce qui passe dessous.\n\nmanager.nokime.fr"
  }
 ]
