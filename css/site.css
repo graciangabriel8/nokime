@@ -137,7 +137,8 @@ p{margin:0 0 1em}
 .art-cluster.spread span:nth-child(1){left:0;top:24px}
 .art-cluster.spread span:nth-child(2){left:64px;top:0}
 .art-cluster.spread span:nth-child(3){left:128px;top:22px}
-.hd-mark{display:inline-block;width:.82em;height:.82em;margin-left:.22em;vertical-align:-.06em;color:var(--blue)}   /* the Jobs mark, the cut swallow since 15 Dec 2026, right after the name (his ask 13 Oct: next to the name, not flying out); tight viewBox so it keeps the size the plain swallow had */
+.hd-mark{display:inline-block;width:.84em;height:.84em;margin-right:.26em;vertical-align:-.07em}   /* each tool's own logo, right before its name (15 Dec 2026: Copius's C, Manager's gem, Jobs's cut swallow; tight viewBoxes so the three weigh the same) */
+.hero-mark{display:block;width:56px;height:56px;margin:0 0 22px}   /* the same logo above a tool page's title */
 .hd-note{margin:0 0 14px;font-size:14px;font-weight:500}
 .hd-note a{color:var(--blue);border-bottom:1px solid currentColor}
 
