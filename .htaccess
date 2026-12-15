@@ -5,6 +5,8 @@ RedirectMatch 404 ^/\.git
 # Working files live in the repository, never on the site. social/'s pictures and films stay: Instagram fetches them here.
 RedirectMatch 404 ^/(README|tools/|design/|social/(posts|README))
 RedirectMatch 404 \.py$
+# « Au quotidien » left the site on 15 Dec 2026: an old link lands on the home page. Temporary, so the page can come back.
+RedirectMatch 302 ^/au-quotidien(/.*)?$ /
 # No other site shows these pages in a frame (clickjacking), and a browser never guesses a file's type.
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"

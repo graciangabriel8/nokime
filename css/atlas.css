@@ -1,8 +1,8 @@
 /* L'atlas: Paper, large confident type, and the drawings at full size.
    Everything here sits inside main or the footer: the welcome door is not touched. */
 main{overflow-x:clip}
-.page-hero .display,.plate-hero .display,.day-teaser .display{font-size:clamp(42px,6.5vw,92px);line-height:1.02;letter-spacing:-.024em;font-weight:300;font-variation-settings:"opsz" 144;max-width:15.5em;margin-bottom:.34em}
-.page-hero .hl,.plate-hero .hl,.day-teaser .hl{font-weight:300}
+.page-hero .display,.plate-hero .display{font-size:clamp(42px,6.5vw,92px);line-height:1.02;letter-spacing:-.024em;font-weight:300;font-variation-settings:"opsz" 144;max-width:15.5em;margin-bottom:.34em}
+.page-hero .hl,.plate-hero .hl{font-weight:300}
 main .lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5}
 main .kicker,.chapter h3{font-weight:300;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
 main .kicker{font-size:clamp(34px,4.6vw,60px);line-height:1.06;margin-bottom:.5em}
@@ -64,13 +64,6 @@ main .shot figcaption{max-width:64ch;margin:14px auto 0;font-size:15px;color:var
 .chapter-jobs .sub{max-width:52ch;font-size:17px}
 .chapter-jobs .chapter-name .link{grid-row:2/span 2;align-self:center}
 
-/* the day, as an invitation */
-.day-teaser{padding:clamp(72px,11vw,160px) 0}
-.day-teaser a{display:block;color:inherit}
-.day-teaser .display{margin-bottom:.24em}
-.day-teaser p{font-size:clamp(18px,1.7vw,21px);color:var(--ink-2);margin:0}
-@media (hover:hover){.day-teaser a:hover .display{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}}
-
 /* every other page opens with something to look at */
 .hero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);column-gap:clamp(32px,6vw,88px);align-items:start;margin-top:clamp(10px,2vw,28px)}
 main .page-hero{padding:clamp(40px,6vw,88px) 0 clamp(36px,5vw,64px)}
@@ -125,7 +118,7 @@ main .reason .btn{margin:0;align-self:center;white-space:nowrap}
 .foot-word{font-family:'Nokime Wordmark',var(--sans);font-weight:700;font-stretch:112%;font-size:25.4vw;line-height:.74;letter-spacing:-.03em;color:var(--hair);text-align:center;white-space:nowrap;margin:clamp(28px,4vw,48px) 0 -.09em;user-select:none;-webkit-user-select:none;pointer-events:none}
 
 @media (max-width:860px){
-  .page-hero .display,.plate-hero .display,.day-teaser .display,.questions .stat-n,main .kicker,.chapter h3,main .fig-n,main .mail,.gr-row h2{font-variation-settings:"opsz" 72}
+  .page-hero .display,.plate-hero .display,.questions .stat-n,main .kicker,.chapter h3,main .fig-n,main .mail,.gr-row h2{font-variation-settings:"opsz" 72}
   .hero-split{grid-template-columns:1fr;row-gap:28px}
   .chapter,.page-film,.plate{--shot:100vw}
   main .shot-frame{border-radius:0;border-left:0;border-right:0}
