@@ -150,6 +150,7 @@
 @media (prefers-reduced-motion:no-preference) and (scripting:enabled) and (min-height:560px) and (max-width:720px) and (max-height:620px){   /* the smallest phones (320 x 568): the three rows are 1fr each, so the text tightens until each fits its row */
   .d-head p{font-size:19px}
   .d-text{padding:8px 0}
+  .d-logo{margin-bottom:4px}.d-logo svg{width:20px}
   .d-q{font-size:10px;margin-bottom:3px}
   .d-name{font-size:32px;margin-bottom:3px}
   .d-inf{font-size:15px;margin-bottom:3px}
