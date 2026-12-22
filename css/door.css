@@ -84,7 +84,7 @@
   .d-head{padding:44px 0 6px}
   .d-head p{font-size:21px}
   .d-worlds{grid-template-columns:1fr;grid-template-rows:none;gap:0;padding:6px 16px 28px}
-  .d-col{grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:center;column-gap:6px;border-top:1px solid rgba(226,223,211,var(--hl,1))}
+  .d-col{grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:center;column-gap:6px;border-top:1px solid rgba(231,231,226,var(--hl,1))}
   .d-head + .d-col{border-top:0}
   .d-text{padding:12px 0;text-align:left}
   .d-logo{margin-bottom:8px}.d-logo svg{width:26px;margin:0}
