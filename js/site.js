@@ -7,7 +7,6 @@
   var LS_LANG = "nokime-lang";
   var ADDRESS = "contact@nokime.fr";
   var I18N = window.NOKIME_I18N || { fr: {}, en: {} };
-  var ART = window.NOKIME_ART || {};
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -83,7 +82,6 @@
     var lb = $("#langBtn");
     if (lb) { lb.textContent = lang === "fr" ? "EN" : "FR"; lb.setAttribute("lang", lang === "fr" ? "en" : "fr"); lb.setAttribute("aria-label", t.langSwitch || ""); }
     var mb = $("#menuBtn"); if (mb && t.menuLabel) mb.setAttribute("aria-label", t.menuLabel);
-    $$("[data-art]").forEach(drawInto);
     /* the pictures of the tools' screens: one per language, and a tall one for phones */
     $$("picture[data-ecran]").forEach(function (p) {
       var base = p.getAttribute("data-ecran"), img = $("img", p), src = base + "-" + lang + ".webp?v=1";
@@ -92,19 +90,6 @@
     });
   }
   function setLang(l) { lang = l; try { localStorage.setItem(LS_LANG, l); } catch (e) {} applyLang(); }
-
-  /* ---------- drawings ---------- */
-  function art(id, label) {
-    var a = ART[id]; if (!a) return "";
-    return '<svg class="art" viewBox="0 0 96 96" role="img" aria-label="' + esc(label || a[lang] || a.fr) + '">' + a.svg + "</svg>";
-  }
-  function drawInto(el) {
-    var id = el.getAttribute("data-art"), a = ART[id]; if (!a) return;
-    var caption = el.hasAttribute("data-caption");
-    el.innerHTML = caption
-      ? '<svg class="art" viewBox="0 0 96 96" aria-hidden="true">' + a.svg + "</svg><figcaption>" + esc(a[lang] || a.fr) + "</figcaption>"
-      : art(id);
-  }
 
   /* ---------- navigation ---------- */
   function markCurrent() {
@@ -116,37 +101,8 @@
     });
   }
 
-  /* ---------- the home hero: a new set of drawings on each visit ----------
-     One large animal, then two more animals and three plants, never two of a kind, each a little tilted.
-     Without script the six in the page stay as written. */
-  var HERO_POOL = {
-    anchor: ["chicken", "canard-colvert", "venison", "hare", "american-lobster", "dungeness-crab", "sea-urchin", "escargot-de-bourgogne", "squid", "hake"],
-    animal: { bird: ["chicken", "canard-colvert"], meat: ["venison", "hare", "lamb-shank"], crustacean: ["langoustine", "american-lobster", "dungeness-crab", "brown-shrimp"],
-              sea: ["scallop", "sea-urchin", "squid"], fish: ["cod", "hake", "anchovy"], snail: ["escargot-de-bourgogne"] },
-    plant: { mushroom: ["porcini", "maitake"], fruit: ["fraise-des-bois", "avocado"], herb: ["cilantro"],
-             veg: ["corn", "garlic", "kohlrabi", "bell-pepper", "musquee-de-provence-squash"] }
-  };
-  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
-  function shuffled(list) { return list.slice().sort(function () { return Math.random() - 0.5; }); }
-  function shuffleHero() {
-    var spans = $$(".hero-art [data-art]"); if (spans.length !== 6) return;
-    var anchor = pick(HERO_POOL.anchor.filter(function (id) { return ART[id]; })), kindOf = {};
-    Object.keys(HERO_POOL.animal).forEach(function (k) { HERO_POOL.animal[k].forEach(function (id) { kindOf[id] = k; }); });
-    var animals = shuffled(Object.keys(HERO_POOL.animal).filter(function (k) { return k !== kindOf[anchor]; })).slice(0, 2)
-      .map(function (k) { return pick(HERO_POOL.animal[k]); });
-    var plants = shuffled(Object.keys(HERO_POOL.plant)).slice(0, 3).map(function (k) { return pick(HERO_POOL.plant[k]); });
-    var ids = [anchor].concat(shuffled(animals.concat(plants)));
-    if (ids.some(function (id) { return !ART[id]; })) return;
-    spans.forEach(function (el, i) {
-      el.setAttribute("data-art", ids[i]);
-      var tilt = (Math.random() * 2 - 1) * (i === 0 ? 6 : 14);
-      el.style.transform = "rotate(" + tilt.toFixed(1) + "deg)";
-    });
-  }
-
   /* ---------- boot ---------- */
   harvest();
-  shuffleHero();
   applyLang();
   markCurrent();
   /* back from a page where the language changed, the page restored from memory follows it */

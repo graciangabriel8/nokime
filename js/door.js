@@ -1,5 +1,5 @@
 /* The welcome door of the home page: Copius + Manager + Jobs = Nokime. No dependency, no external resource.
-   Runs after js/site.js, which draws the data-art drawings and translates every data-t of the door.
+   Runs after js/site.js, which translates every data-t of the door.
    progress p = how far the pinned stage has scrolled through its track (0 → 1); every layer is a pure function of p,
    so the melt runs the same in both scroll directions. Only transform, opacity, colour (through a few custom properties set once per
    column), a light blur on the equation and stroke-dashoffset change, plus the corner radius of one rectangle as the mass settles.
@@ -27,14 +27,8 @@
   var GREEN = token("--paint-c", "#BBEB8A"), GOLD = token("--paint-m", "#E7C370"), BLUE = token("--paint-j", "#4B75FF");   // the paint: Copius, Manager, Jobs
   var MIX = mul3(GREEN, GOLD, BLUE);                           // #32523D, the deep green of the mark (same as --mix in css/door.css)
   var TXT = { c: token("--accent", "#3E6B1F"), m: token("--brass", "#876510"), j: token("--blue", "#2038D5") };   // the names' readable colours, which the equation's terms take over
-  var INK = token("--ink", "#15170F"), BG = token("--bg", "#F3F1E8");   // the mark's own colours on the paper (css/site.css .mark): ink and --accent, the cut in the ground
+  var INK = token("--ink", "#15170F"), BG = token("--bg", "#FFFFFF");   // the mark's own colours on the paper (css/site.css .mark): ink and --accent, the cut in the ground
   var PAIR = mix(TXT.c, TXT.m, .5);                            // Copius + Manager meet first: halfway between their readable colours, #636818 (their paint mix #A9B43D is too pale to read on the paper)
-  /* each world's drawings: line and the three fills, tinted in its colour (the same as the CSS defaults of css/door.css) */
-  var ART = {
-    c: { line: hex("#3E6B1F"), f: [hex("#E4F0DB"), hex("#D0E2C0"), hex("#B4CE9B")] },
-    m: { line: hex("#876510"), f: [hex("#F4EAD5"), hex("#E9D9B6"), hex("#D9C18C")] },
-    j: { line: hex("#2038D5"), f: [hex("#E2EBFF"), hex("#CCDBFD"), hex("#AEC3F6")] }
-  };
 
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function seg(p, a, b) { return clamp((p - a) / (b - a)); }
@@ -75,7 +69,7 @@
   var worlds = { c: $(".d-copius .d-world", door), m: $(".d-manager .d-world", door), j: $(".d-jobs .d-world", door) };
   var discs = { c: $(".d-copius .d-disc", door), m: $(".d-manager .d-disc", door), j: $(".d-jobs .d-disc", door) };
   var G = { W: 1, H: 1, T: { x: 0, y: 0 }, s: 1, w: { c: {}, m: {}, j: {} }, range: 1, sw: 1.4, top: 0 };
-  var on = false, last = -1, queued = false, cur = 0, mw = 0, msh = 0, mth = 0, gone = false, dyed = "";
+  var on = false, last = -1, queued = false, cur = 0, mw = 0, msh = 0, mth = 0, gone = false;
 
 
   function rot(x, y, a) { var c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c]; }
@@ -217,17 +211,7 @@
     hint.style.opacity = 1 - seg(p, 0, .035);
     worldsEl.style.setProperty("--hl", (1 - ease(seg(p, .02, .14))).toFixed(3));   // the phone rows' hairlines go with the worlds
 
-    /* each drawing is carried round the centre in a swirl, shrinks and lands inside the block; its colour follows the pools
-       (Copius and Manager drawings turn to the pair's mix first, then every drawing to the triple's), set once per world */
-    var dc = ease(seg(p, .32, .46)), dm = ease(seg(p, .48, .6)), key = dc.toFixed(3) + dm.toFixed(3);
-    if (key !== dyed) {
-      dyed = key;
-      ["c", "m", "j"].forEach(function (k) {
-        var ws = worlds[k].style, A = ART[k], line = k === "j" ? mix(A.line, MIX, dm) : mix(mix(A.line, PAIR, dc), MIX, dm);
-        ws.setProperty("--dal", rgb(line));
-        ws.setProperty("--da1", rgb(mix(A.f[0], MIX, dm))); ws.setProperty("--da2", rgb(mix(A.f[1], MIX, dm))); ws.setProperty("--da3", rgb(mix(A.f[2], MIX, dm)));
-      });
-    }
+    /* each drawing is carried round the centre in a swirl, shrinks and lands inside the block */
     if (p >= .68) {
       if (!gone) { gone = true; door.classList.add("melted"); pieces.forEach(function (P) { P.el.style.opacity = 0; }); }
     } else {
@@ -337,7 +321,7 @@
     });
     fades.forEach(function (el) { el.removeAttribute("style"); });
     [worldsEl, head, hint, pools, halves, body, rim, glow, knife, cutA, cutB, eq, eqT.c, eqT.m, eqT.j, eqP[0], eqP[1], eqIs, word, line, act, links, worlds.c, worlds.m, worlds.j, POOL.c, POOL.m, POOL.j].concat(NAMES.map(function (N) { return N.el; })).forEach(function (el) { el.removeAttribute("style"); });
-    gone = false; dyed = ""; door.classList.remove("melted");
+    gone = false; door.classList.remove("melted");
     body.setAttribute("rx", "44"); rim.setAttribute("rx", "44");
     final.classList.remove("is-final"); skip.classList.remove("done"); if (langTo) langTo.classList.remove("done");
   }

@@ -7,9 +7,7 @@ Manager (manager.nokime.fr), Copius (copius.fr) and Jobs (jobs.nokime.fr) have t
 - French is the source language and lives in the HTML; `js/site.js` reads it out of every `data-t` element at load, so pages read without JavaScript. English lives in `js/i18n.js`.
 - nokime.fr opens in French and nokime.com in English: same files, the address picks (`js/site.js` and the inline script at the top of every page). A `?lang=` link or the FR/EN button overrides it, remembered per address. Every page's canonical stays on nokime.fr, so search engines keep indexing the French address.
 - Fonts are self-hosted in `fonts/` (latin subset, OFL — see `fonts/LICENSE.txt`); nothing loads from a third party.
-- Drawings in `js/art.js` come from the Copius atlas. Regenerate after a Copius data change:
-
-      python3 tools/extract-art.py <manager repo>/data/ingredients.js
+- Drawings in `media/dessins/` are the site's own, made with Gemini as brush ink plus one flat colour per tool: green Copius, mustard Manager, cobalt Jobs. They are not Copius's illustrations. After changing one, raise its `?v=` where it is used.
 
 Serve locally: `python3 -m http.server 8647` (or `preview_start` name `nokime`).
 Before a commit that touches `css/` or `js/`: `python3 tools/bump.py` (raises `?v=N` on every asset link, so a push never pairs new HTML with cached CSS).

@@ -12,7 +12,7 @@
 .d-end:focus{outline:none}   /* a landmark position the skip links move focus to, not a control */
 /* the way out of the door, from the first frame: skip, and the language (the site header only comes after the door). Static = at the top, so a keyboard visitor meets it first */
 .d-tools{position:absolute;right:16px;top:16px;z-index:6;display:flex;gap:8px;align-items:center}
-.d-skip,.d-lang{padding:5px 12px;border-radius:999px;border:1px solid var(--hair);background:rgba(243,241,232,.8);font:inherit;font-size:13px;line-height:1.6;color:var(--ink-3);cursor:pointer}
+.d-skip,.d-lang{padding:5px 12px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.8);font:inherit;font-size:13px;line-height:1.6;color:var(--ink-3);cursor:pointer}
 .d-lang[hidden]{display:none}
 .d-skip.done:not(:focus),.d-lang.done:not(:focus){opacity:0;pointer-events:none}
 .d-skip:hover,.d-lang:hover{color:var(--ink);border-color:var(--ink-3)}
@@ -39,13 +39,9 @@
 .d-disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--p) 34%,transparent) 86%,transparent)}   /* the static pool; with motion the paint layer draws it */
 .d-piece{transform:rotate(calc(var(--rot,0) * 1deg));transform-origin:50% 50%}
 
-/* the drawings: the atlas hand, each world's line tinted in its colour (door-js dyes them through --da1…--dal as they melt).
-   A drawing is placed by its centre (--cx, --cy) and size (--s), all fractions of the disc. */
+/* A drawing is placed by its centre (--cx, --cy) and size (--s), all fractions of the disc. */
 .d-art{position:absolute;display:block;left:calc((var(--cx) - var(--s) / 2) * 100%);top:calc((var(--cy) - var(--s) / 2) * 100%);width:calc(var(--s) * 100%)}
 .d-art .art{width:100%;height:auto;aspect-ratio:1;overflow:visible}
-.d-world .art{--art-1:var(--da1,#E4F0DB);--art-2:var(--da2,#D0E2C0);--art-3:var(--da3,#B4CE9B);--art-line:var(--dal,#3E6B1F)}
-.d-manager .art{--art-1:var(--da1,#F4EAD5);--art-2:var(--da2,#E9D9B6);--art-3:var(--da3,#D9C18C);--art-line:var(--dal,#876510)}
-.d-jobs .art{--art-1:var(--da1,#E2EBFF);--art-2:var(--da2,#CCDBFD);--art-3:var(--da3,#AEC3F6);--art-line:var(--dal,#2038D5)}
 .d-copius .a1{--cx:.29;--cy:.445;--s:.372}
 .d-copius .a2{--cx:.613;--cy:.152;--s:.356}
 .d-copius .a3{--cx:.718;--cy:.55;--s:.275}

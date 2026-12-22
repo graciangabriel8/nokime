@@ -1,32 +1,30 @@
-/* L'atlas: the moving wall of drawings and the screens that grow as you reach them.
-   Runs before site.js, which draws every [data-art] this file adds. */
+/* L'atlas: the moving wall of drawings and the screens that grow as you reach them. */
 (function () {
   "use strict";
-  var ROWS = [
-    "anise redcurrant sea-buckthorn watercress fraise-des-bois butternut blackcurrant-leaf dover-sole angelica star-anise guinea-fowl pigeon parsley cod frisee cilantro kale sardine raspberry venison".split(" "),
-    "sea-urchin blackcurrant maitake trout chicken calamansi cavolo-nero anchovy pine-nut abalone lamb-shank bergamot langoustine pheasant quail hare oyster chanterelle chives corn".split(" ")
+  var ROWS = [   /* brush drawings in media/dessins; neighbours never share a colour */
+    "artichaut bar citron persil oursin balance butternut toque morille langoustine carnet fenouil escargot cepe pieces".split(" "),
+    "poulet radis calamar girolle saint-jacques huitre caille groseille tablier etiquette poireau sardine minuteur fraise porte-bloc".split(" ")
   ];
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var walls = [].slice.call(document.querySelectorAll("[data-wall]"));
   var rows = [];
   walls.forEach(function (w) {
-    var n = +w.getAttribute("data-wall") || 2, start = Math.floor(Math.random() * 20);
+    var n = +w.getAttribute("data-wall") || 2, start = Math.floor(Math.random() * ROWS[0].length);
     for (var r = 0; r < n; r++) {
       var row = document.createElement("div"), ids = ROWS[r % ROWS.length];
       row.className = "wall-row";
-      for (var i = 0; i < ids.length; i++) {
+      for (var i = 0; i < ids.length * 2; i++) {   /* twice, so small drawings still fill a wide screen */
         var c = document.createElement("span");
         c.className = "wall-cell";
-        c.setAttribute("data-art", ids[(i + start) % ids.length]);
+        var img = new Image();
+        img.className = "art"; img.alt = ""; img.decoding = "async"; img.fetchPriority = "low";
+        img.src = "media/dessins/" + ids[(i + start) % ids.length] + ".webp?v=1";
+        c.appendChild(img);
         row.appendChild(c);
       }
       w.appendChild(row);
       rows.push({ el: row, wall: w, dir: r % 2 ? 1 : -1 });
     }
-  });
-  var FAM = window.NOKIME_FAM || {};
-  [].slice.call(document.querySelectorAll(".wall [data-art],.plate [data-art],.q-art[data-art],.nf-art[data-art],.art-cluster [data-art]")).forEach(function (el) {
-    var f = FAM[el.getAttribute("data-art")]; if (f) el.setAttribute("data-fam", f);
   });
   if (calm) return;
   /* the screens grow from 94 % as they come into view, on screens with a mouse only: on a touch tablet, rescaling

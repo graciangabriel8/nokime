@@ -2,15 +2,14 @@
    every colour through a token. The typefaces and the serif/sans tokens sit below. */
 
 :root{
-  --bg:#F3F1E8;--bg-2:#ECE9DE;--card:#FBFAF5;--hair:#E2DFD3;--rule:#CFCBBC;   /* the paper of the logo's light version */
+  --bg:#FFFFFF;--bg-2:#F4F4F1;--card:#FFFFFF;--hair:#E7E7E2;--rule:#D2D2CC;
   --ink:#15170F;--ink-2:#45483C;--ink-3:#64675B;
   --accent:#3E6B1F;--accent-ink:#FFFFFF;   /* the logo's green on a light ground (5.6:1 on the paper) */
   --brass:#876510;   /* Manager's gold, deepened to read on the paper (4.8:1) */
   --blue:#2038D5;    /* the Jobs blue itself */
   --fade:linear-gradient(90deg,#2038D5,#3652AE,#515E86,#6C645A,#876510); /* Jobs blue straight to the Manager brass, mixed in OKLab so the middle stays clean; every stop reads at 4.5:1 or more */
   --paint-c:#BBEB8A;--paint-m:#E7C370;--paint-j:#4B75FF;   /* the three bright brand colours, used as paint on the paper (the welcome door), never for text */
-  --art-1:#E9E9E6;--art-2:#D7D7D3;--art-3:#BCBCB6;--art-line:#585853;   /* the atlas's own light drawings (copius.fr) */
-  --head:rgba(243,241,232,.88);
+  --head:rgba(255,255,255,.9);
   --shadow:0 1px 2px rgba(21,23,15,.08);--lift:0 18px 48px rgba(21,23,15,.14);
   color-scheme:light;
   --serif:"Fraunces",Georgia,"Iowan Old Style","Times New Roman",serif;
@@ -31,7 +30,7 @@ html[lang="en"] [data-lang="fr"],html[lang="fr"] [data-lang="en"]{display:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--tool,var(--accent));outline-offset:3px}
 img,svg{display:block;max-width:100%}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1328px;margin:0 auto;padding:0 24px}
 
 p,li{text-wrap:pretty}   /* no last word left alone on its line */
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;margin:0;text-wrap:balance}
@@ -97,23 +96,15 @@ p{margin:0 0 1em}
 .more p{color:var(--ink-2);font-size:15.5px;margin:0 0 .8em}
 .more p:last-child{margin-bottom:0}
 
-/* ---------- proof strip ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.stats.three{grid-template-columns:repeat(3,1fr)}
-.stat-n{font-family:var(--serif);font-size:34px;line-height:1;margin:0 0 6px}
-.stats.problems{column-gap:40px}                 /* same columns as the three tools below */
-.problems .stat-n{font-size:26px;line-height:1.15;text-wrap:balance}
-@media (min-width:961px){.problems .stat-n{min-height:2.3em;max-width:9.5em}}   /* every question on two lines (FR and EN both hold from 8.5 to 10.5em), so the three descriptions start level */
-/* the title's two halves and the three questions carry their tool's colour: ideas/Copius green, Jobs blue, Manager brass */
+/* the title's two halves carry their tool's colour: ideas/Copius green, Jobs blue, Manager brass */
 .display .hl{font-style:italic;font-weight:400}.hl-idea,.t-copius{color:var(--accent)}.hl-calm,.t-manager{color:var(--brass)}.t-jobs{color:var(--blue)}
 /* « sans se prendre la tête » fades from Jobs to Manager; the padding keeps the italic's overhang inside the painted box */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.display .hl-calm{background:var(--fade);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:slice;box-decoration-break:slice}}   /* questions, not figures: smaller and allowed to wrap */
-.stat-l{margin:0;font-size:14px;color:var(--ink-2)}
 
 /* ---------- sections ---------- */
 .section{padding:88px 0}
 .section.tight{padding-top:24px}
-.section-head{max-width:720px}
+
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:40px;border-top:1px solid var(--hair)}
 .product{padding:36px 0 40px;border-bottom:1px solid var(--hair);display:flex;flex-direction:column}
 .product h3{font-size:28px;margin:6px 0 4px}
@@ -126,17 +117,7 @@ p{margin:0 0 1em}
 .product.next p{color:var(--ink-3)}
 .product.next .tag{margin:0}
 .product.next h3{font-size:22px;margin:0}
-.art-cluster{position:relative;height:120px;width:210px;margin-bottom:10px}
-.art-cluster span{position:absolute;width:96px;height:96px}
-.art-cluster span:nth-child(1){left:0;top:14px}
-.art-cluster span:nth-child(2){left:60px;top:0}
-.art-cluster span:nth-child(3){left:116px;top:22px}
-.art-cluster .art{width:100%;height:100%}
-.art-cluster.single span{position:static;display:block;width:104px;height:104px;margin:8px 0 0 4px}
-.art-cluster.spread span{width:82px;height:82px}
-.art-cluster.spread span:nth-child(1){left:0;top:24px}
-.art-cluster.spread span:nth-child(2){left:64px;top:0}
-.art-cluster.spread span:nth-child(3){left:128px;top:22px}
+
 .hd-mark{display:inline-block;width:.84em;height:.84em;margin-right:.26em;vertical-align:-.07em}   /* each tool's own logo, right before its name (15 Dec 2026: Copius's C, Manager's gem, Jobs's cut swallow; tight viewBoxes so the three weigh the same) */
 .hero-mark{display:block;width:56px;height:56px;margin:0 0 22px}   /* the same logo above a tool page's title */
 .hd-note{margin:0 0 14px;font-size:14px;font-weight:500}
@@ -150,10 +131,7 @@ p{margin:0 0 1em}
 
 /* ---------- sub-pages ---------- */
 .page-hero{padding:72px 0 40px}
-.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:36px}
-.mosaic figure{margin:0;text-align:center}
-.mosaic .art{width:100%;height:auto;aspect-ratio:1}
-.mosaic figcaption{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+
 .prose{max-width:720px}
 .prose p,.prose li{font-size:17px;color:var(--ink-2)}
 .prose h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 12px;color:var(--ink)}
@@ -171,11 +149,6 @@ p{margin:0 0 1em}
 .address .mail{font-family:var(--serif);font-size:clamp(22px,3vw,32px);border-bottom:1px solid var(--rule)}
 .address .mail:hover{border-color:var(--ink)}
 
-/* ---------- drawings (same classes as the atlas) ---------- */
-.art .f1{fill:var(--art-1)}.art .f2{fill:var(--art-2)}.art .f3{fill:var(--art-3)}.art .dot{fill:var(--art-line)}
-.art .s{fill:none;stroke:var(--art-line);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.art .sf{stroke:var(--art-line);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-
 /* ---------- footer ---------- */
 .site-foot{border-top:1px solid var(--hair);padding:48px 0 28px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
@@ -185,20 +158,6 @@ p{margin:0 0 1em}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:36px;padding-top:18px;border-top:1px solid var(--hair);font-size:13.5px;color:var(--ink-3);flex-wrap:wrap}
 .foot-bottom a{color:var(--ink-3)}
 .foot-bottom a:hover{color:var(--ink)}
-
-/* ---------- hero still life: six atlas drawings, loosely set ---------- */
-.hero-art{position:relative;height:400px}
-.hero-art span{position:absolute;display:block}
-.hero-art span:nth-child(1){left:4%;top:22%;width:46%}
-.hero-art span:nth-child(2){left:62%;top:2%;width:24%}
-.hero-art span:nth-child(3){left:76%;top:46%;width:18%}
-.hero-art span:nth-child(4){left:52%;top:66%;width:22%}
-.hero-art span:nth-child(5){left:32%;top:0;width:22%}
-.hero-art span:nth-child(6){left:8%;top:78%;width:18%}
-.hero-art .art{width:100%;height:auto;aspect-ratio:1}
-@media (max-width:960px){.hero-art{height:300px}}
-@media (min-width:721px) and (max-width:960px){.hero-art{max-width:480px}}   /* one column here: the drawings are sized on the column, and at its full width they ran over the questions below */
-@media (max-width:720px){.hero-art{height:clamp(240px,72vw,320px)}.hero-art span:nth-child(n+4){display:none}.hero-art span:nth-child(1){left:0;top:12%;width:58%}.hero-art span:nth-child(2){left:62%;top:0;width:30%}.hero-art span:nth-child(3){left:64%;top:52%;width:26%}}
 
 /* ---------- the tools' screens: a picture of each, in today's version ---------- */
 .shot{margin:0}
@@ -220,10 +179,7 @@ p{margin:0 0 1em}
   .hero-grid,.founders-grid{grid-template-columns:1fr;gap:36px}
   .products{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr;gap:24px}
-  .stats,.stats.three{grid-template-columns:1fr 1fr}
-  .stats.three .stat:last-child{grid-column:1/-1}
-  .stats.problems{grid-template-columns:1fr;gap:18px}                 /* three problems read as lines on a phone, not a 2+1 grid */
-  .mosaic{grid-template-columns:repeat(4,1fr)}
+
   .foot-grid{grid-template-columns:1fr;gap:20px}
 }
 @media (min-width:721px) and (max-width:860px){.head-tools .btn{display:none}.nav{gap:18px}}   /* six links: below 860 the header sheds « Nous écrire », Contact is right there, as the phone layout already does; 860 and the 18 px leave room for a 17 px scrollbar */
@@ -239,8 +195,7 @@ p{margin:0 0 1em}
   .nav a[aria-current="page"]{border-bottom-color:var(--hair)}
   .menu{display:inline-flex}
   .head-tools .btn{display:none}
-  .stat-n{font-size:28px}
-  .mosaic{grid-template-columns:repeat(3,1fr);gap:12px}
+
 }
 
 /* ---------- details, every page and every version ---------- */
@@ -251,8 +206,7 @@ main{flex:1 0 auto}
 [data-tool="copius"]{--tool:#3E6B1F;--tool-ink:#FFFFFF}
 [data-tool="manager"]{--tool:#7A5A0B;--tool-ink:#FFFFFF}
 [data-tool="jobs"]{--tool:var(--blue);--tool-ink:#FFFFFF}
-main{--art-1:#EFEBDD;--art-2:#E0DAC7;--art-3:#C9C2AB;--art-line:#4F4D42}
-.art .s,.art .sf{vector-effect:non-scaling-stroke;stroke-width:1.6}
+
 .wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
 .display{letter-spacing:-.018em}.page-hero .display{letter-spacing:-.015em}
 .skip{position:absolute;left:16px;top:-80px;z-index:50;padding:12px 16px;background:var(--ink);color:var(--bg);border-radius:3px;font-size:15px}
@@ -265,8 +219,7 @@ main .btn.primary{background:var(--tool,var(--accent));border-color:var(--tool,v
 main .btn:active,.site-head .btn:active,.tbtn:active{opacity:.86;transition-duration:.06s}
 .link{display:inline-block;padding:6px 0 3px}
 .more summary{font-size:15px;min-height:44px;color:var(--ink-2)}
-a.stat{display:block;color:inherit}
-@media (hover:hover){a.stat:hover .stat-n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
+
 .product{position:relative}.product .link::after{content:"";position:absolute;inset:0}
 .versions{margin:18px 0 0;max-width:52ch;color:var(--ink-2)}
 .figures{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px}

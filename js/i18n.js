@@ -64,7 +64,6 @@ window.NOKIME_I18N = {
     cpEyebrow: "Nokime Copius", cpT1: "The ", cpT2: "illustrated", cpT3: " atlas of cooking.",
     cpLead: "Ingredients, techniques, bases and chefs, drawn, in French and English.",
     cpCta1: "Open copius.fr", cpCta2: "@copius.fr on Instagram",
-    cpDrawKicker: "Every product, drawn.",
     cpSchoolKicker: "For schools.",
     cpSchoolP: "Teaching material: a product, its pairings, a plate to build.",
     cpCta3: "Propose a pilot class",
