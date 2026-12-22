@@ -10,7 +10,7 @@ window.NOKIME_I18N = {
   fr: {
     langSwitch: "Switch to English",
     menuLabel: "Menu",
-    menuClose: "Fermer le menu", shotPause: "Mettre en pause", shotPlay: "Lire", ctCopied: "Adresse copiée",
+    menuClose: "Fermer le menu", ctCopied: "Adresse copiée",
   },
   en: {
     /* shared */
@@ -31,14 +31,14 @@ window.NOKIME_I18N = {
     titleLegal: "Legal notice — Nokime",
     descLegal: "Publisher, host, personal data and credits for the Nokime website.",
 
-    more: "Read more", skip: "Skip to content", menuClose: "Close the menu", shotPause: "Pause", shotPlay: "Play", ctCopy: "Copy the address", ctCopied: "Address copied",
+    more: "Read more", skip: "Skip to content", menuClose: "Close the menu", ctCopy: "Copy the address", ctCopied: "Address copied",
     cpVersions: "Copius comes as a free version, a full version with all the pairings, and one for schools to come.",
     figLabel: "Copius in figures", figN1: "1,889", figL1: "ingredients", figN2: "13,208", figL2: "pairings", figL3: "techniques", figL4: "bases",
 
     whyKicker: "Why everything under one name?", whyS: "A restaurant that trusts one tool takes a second from the same hand.", methodS: "One tool at a time, quiet rather than complete.",
 
-    shotLabel: "Nokime Manager in use, with its example dish", shotCap: "The example dish, read step by step: its cost, its floor, its price.",
-    cpShotLabel: "Nokime Copius in use, from search to the pairing lab", cpShotCap: "The full version. Search for asparagus, step over to butter, and the lab judges the pairing.",
+    shotLabel: "The Dishes screen in Nokime Manager: seven example dishes, their price and what is left per plate", shotCap: "The example menu: for each dish, its cost, its floor, its price, and what is left for you.",
+    cpShotLabel: "The butternut squash page in Nokime Copius: its season, its story and its pairings", cpShotCap: "The full version: the butternut squash page, with the products that go well with it.",
     /* home */
     heroEyebrow: "Nokime",
     heroT1: "Cook with ", heroT2: "ideas", heroT3: ", run things ", heroT4: "without the headache", heroT5: ".",

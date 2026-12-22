@@ -200,10 +200,10 @@ p{margin:0 0 1em}
 @media (min-width:721px) and (max-width:960px){.hero-art{max-width:480px}}   /* one column here: the drawings are sized on the column, and at its full width they ran over the questions below */
 @media (max-width:720px){.hero-art{height:clamp(240px,72vw,320px)}.hero-art span:nth-child(n+4){display:none}.hero-art span:nth-child(1){left:0;top:12%;width:58%}.hero-art span:nth-child(2){left:62%;top:0;width:30%}.hero-art span:nth-child(3){left:64%;top:52%;width:26%}}
 
-/* ---------- the Manager preview: a real recording of the tool ---------- */
+/* ---------- the tools' screens: a picture of each, in today's version ---------- */
 .shot{margin:0}
 .shot-frame{border:1px solid var(--hair);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--lift)}
-.shot-video{display:block;width:100%;height:auto;aspect-ratio:1280/900;background:var(--card)}
+.shot-img{display:block;width:100%;height:auto;background:var(--card)}
 .shot figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-3)}
 .shot-section{padding-top:8px}
 /* the Jobs page: l'hirondelle de Nokime Jobs, the swallow beside its title in the Jobs blue */
@@ -248,8 +248,8 @@ html{-webkit-tap-highlight-color:transparent;accent-color:var(--accent)}
 ::selection{background:color-mix(in oklab,var(--paint-c) 60%,transparent);color:var(--ink)}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 main{flex:1 0 auto}
-[data-tool="copius"]{--tool:#3E6B1F;--tool-ink:#FFFFFF;--shot-x:28%}
-[data-tool="manager"]{--tool:#7A5A0B;--tool-ink:#FFFFFF;--shot-x:42%}
+[data-tool="copius"]{--tool:#3E6B1F;--tool-ink:#FFFFFF}
+[data-tool="manager"]{--tool:#7A5A0B;--tool-ink:#FFFFFF}
 [data-tool="jobs"]{--tool:var(--blue);--tool-ink:#FFFFFF}
 main{--art-1:#EFEBDD;--art-2:#E0DAC7;--art-3:#C9C2AB;--art-line:#4F4D42}
 .art .s,.art .sf{vector-effect:non-scaling-stroke;stroke-width:1.6}
@@ -277,11 +277,6 @@ a.stat{display:block;color:inherit}
 .prose .state a{display:block;color:inherit}
 @media (hover:hover){.prose .state a:hover{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}}
 .address{margin:0 0 36px}
-.shot-box{position:relative}
-.shot-toggle{position:absolute;right:12px;bottom:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(21,23,15,.72);color:#F3F1E8;cursor:pointer;opacity:.75;transition:opacity .16s}
-.shot-toggle:hover,.shot-toggle:focus-visible{opacity:1}
-.shot-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.shot-toggle .i-play{display:none;fill:currentColor}.shot-toggle.held .i-play{display:block}.shot-toggle.held .i-pause{display:none}
 @view-transition{navigation:auto}
 .site-head{view-transition-name:head}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
@@ -294,7 +289,6 @@ a.stat{display:block;color:inherit}
   .tbtn{height:44px;min-width:44px}
   .site-foot a:not(.brand){display:inline-block;padding:7px 0}
   .foot-grid nav,.foot-links{gap:2px}
-  .shot-video{aspect-ratio:1/1;object-fit:cover;object-position:var(--shot-x,50%) 0}
   .figures{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 }
 @keyframes navIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}

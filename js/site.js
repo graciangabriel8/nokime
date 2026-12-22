@@ -84,20 +84,11 @@
     if (lb) { lb.textContent = lang === "fr" ? "EN" : "FR"; lb.setAttribute("lang", lang === "fr" ? "en" : "fr"); lb.setAttribute("aria-label", t.langSwitch || ""); }
     var mb = $("#menuBtn"); if (mb && t.menuLabel) mb.setAttribute("aria-label", t.menuLabel);
     $$("[data-art]").forEach(drawInto);
-    $$("video[data-src-fr]").forEach(function (v) {
-      var src = v.getAttribute("data-src-" + lang) || v.getAttribute("data-src-fr"), poster = v.getAttribute("data-poster-" + lang);
-      if (poster) v.setAttribute("poster", poster);
-      var cur = v.currentSrc || (v.querySelector("source") ? v.querySelector("source").src : "");
-      if (cur.indexOf(src.replace(/^(\.\.\/)+/, "")) === -1) {
-        /* play only once the new source can: a play() issued with the swap is aborted by the load */
-        if (!v.hasAttribute("data-still")) v.addEventListener("canplay", function () {
-          /* not a film the visitor paused, and not one off screen */
-          var r = v.getBoundingClientRect();
-          if ($(".shot-toggle.held", v.parentNode) || r.bottom < 0 || r.top > window.innerHeight) return;
-          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-        }, { once: true });
-        v.src = src; v.load();
-      }
+    /* the pictures of the tools' screens: one per language, and a tall one for phones */
+    $$("picture[data-ecran]").forEach(function (p) {
+      var base = p.getAttribute("data-ecran"), img = $("img", p), src = base + "-" + lang + ".webp?v=1";
+      if (img.getAttribute("src") === src) return;
+      $("source", p).setAttribute("srcset", base + "-" + lang + "-tel.webp?v=1"); img.src = src;
     });
   }
   function setLang(l) { lang = l; try { localStorage.setItem(LS_LANG, l); } catch (e) {} applyLang(); }
@@ -154,10 +145,6 @@
   }
 
   /* ---------- boot ---------- */
-  /* reduced motion: the preview stays still on its poster, with controls to play it */
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    $$("video[data-src-fr]").forEach(function (v) { v.setAttribute("data-still", ""); v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
-  }
   harvest();
   shuffleHero();
   applyLang();
@@ -182,21 +169,6 @@
     document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !nav.contains(e.target) && !mb.contains(e.target)) setMenu(false); });
     window.addEventListener("scroll", function () { if (nav.classList.contains("open")) setMenu(false); }, { passive: true });
   }
-
-  /* ---------- the product films: a pause button, and no play while off screen ---------- */
-  $$("video[data-src-fr]").forEach(function (v) {
-    if (v.hasAttribute("data-still")) return;
-    var box = v.parentNode, b = document.createElement("button"), held = false;
-    b.type = "button"; b.className = "shot-toggle";
-    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>';
-    function label() { var t = T(); b.setAttribute("aria-label", held ? (t.shotPlay || "") : (t.shotPause || "")); b.classList.toggle("held", held); }
-    b.addEventListener("click", function () { held = !held; label(); if (held) v.pause(); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
-    if (box.classList) { box.classList.add("shot-box"); box.appendChild(b); label(); }
-    if (lb) lb.addEventListener("click", label);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (held) return; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
-    }, { threshold: 0.05 }).observe(v);
-  });
 
   /* ---------- a mail link does nothing without a mail program: the address can be copied ---------- */
   $$("[data-copy]").forEach(function (b) {

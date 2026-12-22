@@ -15,6 +15,6 @@ Serve locally: `python3 -m http.server 8647` (or `preview_start` name `nokime`).
 Before a commit that touches `css/` or `js/`: `python3 tools/bump.py` (raises `?v=N` on every asset link, so a push never pairs new HTML with cached CSS).
 Check that every French key has its English: `python3 tools/check-i18n.py`.
 
-The Manager, Copius and Jobs pages each carry a real recording of the tool (`media/<tool>-preview-{fr,en}.mp4` + posters), made by `tools/preview.swift` from the scene in `tools/previews/<tool>.js` — usage at the top of that file. Re-record a tool after a visible change to it.
+The home, Manager and Copius pages carry a picture of the tool's own screen, one per language and a tall one for phones (`media/<tool>-ecran-{fr,en}.webp` at 2240×1575, `media/<tool>-ecran-{fr,en}-tel.webp` at 780×975). Retake them after a visible change to the tool and raise their `?v=` in the pages and in `js/site.js`. `tools/preview.swift` and `tools/previews/<tool>.js` recorded the films these pictures replaced.
 
 Instagram posts are queued in `social/posts.json` and posted by `.github/workflows/instagram.yml` (`tools/ig_post.py`); `social/README.md` explains the queue, the failure messages and the one-time key setup.

@@ -31,6 +31,8 @@
 .d-logo{margin:0 0 12px;line-height:0}.d-logo svg{display:block;margin:0 auto;width:clamp(30px,min(3.2vw,5vh),44px);height:auto;aspect-ratio:1}   /* each tool's own logo above its question (15 Dec 2026); it fades with the question */
 .d-q{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink-3)}
 .d-name{margin:0 auto 6px;width:max-content;font-family:var(--serif);font-size:clamp(40px,min(5.2vw,8vh),76px);line-height:1;letter-spacing:-.01em;font-variation-settings:"opsz" 96;color:var(--c)}
+.d-named{position:relative;width:max-content;margin:0 auto}
+.d-soon{position:absolute;left:100%;top:.2em;margin-left:8px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--c)}   /* Jobs is not open yet: said beside its name, as in its chapter lower down */
 .d-inf{margin:0 0 6px;font-family:var(--serif);font-style:italic;font-size:clamp(20px,min(2.1vw,3.4vh),28px);line-height:1.15;color:var(--ink)}
 .d-world{position:relative;z-index:1;container-type:size;aspect-ratio:1;--k:1;margin-top:clamp(10px,2vh,22px)}   /* a disc as wide as its column at most, so the gutters stay clear between the three */
 .d-disc{position:absolute;left:50%;top:50%;--D:min(calc(var(--k) * 100cqw),100cqh);width:var(--D);height:var(--D);margin:calc(var(--D) / -2) 0 0 calc(var(--D) / -2)}
@@ -79,6 +81,7 @@
 .d-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin:0;font-size:15px;font-weight:500}
 .d-links a{padding:4px 0;border-bottom:1px solid currentColor}
 .d-links a:hover{filter:brightness(.85)}
+.d-jl{padding:4px 0}.d-jl span{margin-left:4px;font-size:13px}
 
 /* phones: three rows, text left, the disc right; every disc the same size, all on one vertical axis, each centred on its row's text */
 @media (max-width:720px){
@@ -91,6 +94,7 @@
   .d-logo{margin-bottom:8px}.d-logo svg{width:26px;margin:0}
   .d-q{font-size:10.5px;margin-bottom:6px}
   .d-name{font-size:clamp(34px,10.5vw,44px);margin-left:0}
+  .d-named{margin:0}
   .d-inf{font-size:17px}
   .d-world{--k:1.1;aspect-ratio:1/1.1;margin-top:0}
   .d-final{padding:56px 16px 64px}
