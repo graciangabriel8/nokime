@@ -1,4 +1,4 @@
-/* L'atlas: the moving wall of drawings and the films that open as you reach them.
+/* L'atlas: the moving wall of drawings and the screens that grow as you reach them.
    Runs before site.js, which draws every [data-art] this file adds. */
 (function () {
   "use strict";
@@ -29,8 +29,8 @@
     var f = FAM[el.getAttribute("data-art")]; if (f) el.setAttribute("data-fam", f);
   });
   if (calm) return;
-  /* the screens grow from 94 % as they come into view, on screens with a mouse only: on a touch tablet, rescaling a playing
-     video every scroll frame made the Manager film stutter (his iPad, 16 Nov) */
+  /* the screens grow from 94 % as they come into view, on screens with a mouse only: on a touch tablet, rescaling
+     something this large every scroll frame stutters */
   var touch = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches;
   var frames = touch ? [] : [].slice.call(document.querySelectorAll(".shot-frame"));
   var queued = false;

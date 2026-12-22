@@ -6,7 +6,7 @@ Prints one line per failure and exits 1 on any.
 1. translations: tools/check-i18n.py (every key a page uses exists in English)
 2. scripts parse: node --check on js/*.js and every distinct inline <script> of a page (skipped with a note where
    node is missing; never on GitHub); every JSON-LD block (the structured data search engines read) is valid JSON
-3. links: every local href, src, poster, data-src-*/data-poster-* of a page and every url() of a stylesheet
+3. links: every local href, src, srcset of a page, the four pictures of each data-ecran (two languages, two sizes) and every url() of a stylesheet
    points at a file of the repo
 4. cache versions: every page loads its css/ and js/ files with the same ?v=, and a loaded css/ or js/ file that
    differs from the live branch needs a new ?v= (on GitHub the workflow fetches live; by hand, origin/live as last fetched)
@@ -64,7 +64,7 @@ if node:
                                                                                    next((l for l in r.stderr.splitlines() if "Error" in l), "?").strip()))
 
 # 3. links
-ATTR = re.compile(r'\s(?:href|src|poster|data-src-fr|data-src-en|data-poster-fr|data-poster-en)="([^"]*)"')
+ATTR = re.compile(r'\s(?:href|src|srcset)="([^"]*)"')
 def local(url):
     return url and not re.match(r"(?i)^([a-z][a-z0-9+.-]*:|#|//)", url)   # any scheme (https:, mailto:, sms:, whatsapp:…) is outside the repo
 def exists(base, url):
@@ -77,6 +77,9 @@ def exists(base, url):
 for page in pages:
     for url in ATTR.findall(page.read_text(encoding="utf-8")):
         if local(url) and not exists(page.parent, url): fail("link: %s points at %s, which is not in the repo" % (page.relative_to(root), url))
+    for stem in re.findall(r'\sdata-ecran="([^"]*)"', page.read_text(encoding="utf-8")):   # js/site.js picks one of the four
+        for tail in ("-fr", "-en", "-fr-tel", "-en-tel"):
+            if not exists(page.parent, stem + tail + ".webp"): fail("link: %s needs %s, which is not in the repo" % (page.relative_to(root), stem + tail + ".webp"))
 for css in tracked("css/*.css"):
     for url in re.findall(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", css.read_text(encoding="utf-8")):
         if local(url) and not exists(css.parent, url): fail("link: %s points at %s, which is not in the repo" % (css.relative_to(root), url))

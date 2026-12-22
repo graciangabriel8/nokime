@@ -37,8 +37,8 @@ window.NOKIME_I18N = {
 
     whyKicker: "Why everything under one name?", whyS: "A restaurant that trusts one tool takes a second from the same hand.", methodS: "One tool at a time, quiet rather than complete.",
 
-    shotLabel: "The Dishes screen in Nokime Manager: seven example dishes, their price and what is left per plate", shotCap: "The example menu: for each dish, its cost, its floor, its price, and what is left for you.",
-    cpShotLabel: "The butternut squash page in Nokime Copius: its season, its story and its pairings", cpShotCap: "The full version: the butternut squash page, with the products that go well with it.",
+    shotLabel: "The Dishes screen in Nokime Manager: example dishes, their price and what is left per plate", shotCap: "The example menu: for each dish, its floor, its price, and what is left for you.",
+    cpShotLabel: "The butternut squash page in Nokime Copius: squashes of the same species and what goes well with it", cpShotCap: "The full version: the butternut squash page, with the products that go well with it.",
     /* home */
     heroEyebrow: "Nokime",
     heroT1: "Cook with ", heroT2: "ideas", heroT3: ", run things ", heroT4: "without the headache", heroT5: ".",
