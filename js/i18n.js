@@ -23,7 +23,7 @@ window.NOKIME_I18N = {
     titleManager: "Nokime Manager — the cost of the plate",
     descManager: "Nokime Manager: food cost per portion, ratio, gross margin and floor price for every dish; your purchase prices; the allergen chart; one typical service read in plain words. On your account, with 1,887 products already priced.",
     titleCopius: "Nokime Copius — the illustrated atlas of cooking",
-    descCopius: "Copius: 1,889 ingredients, 135 techniques, 45 bases and 68 chefs, drawn and bilingual, each product with its price band, season and pairings. Three versions: free, full, school (coming soon).",
+    descCopius: "Copius: 1,895 ingredients, 135 techniques, 45 bases and 68 chefs, drawn and bilingual, each product with its price band, season and pairings. Three versions: free, full, school (coming soon).",
     titleGroup: "The group — Nokime",
     descGroup: "Nokime brings together Copius, Manager and Jobs: tools to cook with ideas and run things without the headache.",
     titleContact: "Contact — Nokime",
@@ -33,12 +33,12 @@ window.NOKIME_I18N = {
 
     more: "Read more", skip: "Skip to content", menuClose: "Close the menu", ctCopy: "Copy the address", ctCopied: "Address copied",
     cpVersions: "Copius comes as a free version, a full version with all the pairings, and one for schools to come.",
-    figLabel: "Copius in figures", figN1: "1,889", figL1: "ingredients", figN2: "13,208", figL2: "pairings", figL3: "techniques", figL4: "bases",
+    figLabel: "Copius in figures", figN1: "1,895", figL1: "ingredients", figN2: "13,254", figL2: "pairings", figL3: "techniques", figL4: "bases",
 
     whyKicker: "Why everything under one name?", whyS: "A restaurant that trusts one tool takes a second from the same hand.", methodS: "One tool at a time, quiet rather than complete.",
 
     shotLabel: "The Dishes screen in Nokime Manager: example dishes, their price and what is left per plate", shotCap: "The example menu: for each dish, its floor, its price, and what is left for you.",
-    cpShotLabel: "The butternut squash page in Nokime Copius: squashes of the same species and what goes well with it", cpShotCap: "The full version: the butternut squash page, with the products that go well with it.",
+    cpShotLabel: "The butternut squash page in Nokime Copius: its season, its price and what goes well with it", cpShotCap: "The full version: the butternut squash page, with the products that go well with it.",
     /* home */
     heroEyebrow: "Nokime",
     heroT1: "Cook with ", heroT2: "ideas", heroT3: ", run things ", heroT4: "without the headache", heroT5: ".",

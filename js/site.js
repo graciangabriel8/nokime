@@ -79,9 +79,9 @@
     var mb = $("#menuBtn"); if (mb && t.menuLabel) mb.setAttribute("aria-label", t.menuLabel);
     /* the pictures of the tools' screens: one per language, and a tall one for phones */
     $$("picture[data-ecran]").forEach(function (p) {
-      var base = p.getAttribute("data-ecran"), img = $("img", p), src = base + "-" + lang + ".webp?v=1";
+      var base = p.getAttribute("data-ecran"), img = $("img", p), src = base + "-" + lang + ".webp?v=3";
       if (img.getAttribute("src") === src) return;
-      $("source", p).setAttribute("srcset", base + "-" + lang + "-tel.webp?v=1"); img.src = src;
+      $("source", p).setAttribute("srcset", base + "-" + lang + "-tel.webp?v=3"); img.src = src;
     });
   }
   function setLang(l) { lang = l; try { localStorage.setItem(LS_LANG, l); } catch (e) {} applyLang(); }
