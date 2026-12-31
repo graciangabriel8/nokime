@@ -21,7 +21,7 @@ window.NOKIME_I18N = {
     titleHome: "Nokime — cook with ideas, run things without the headache",
     descHome: "Copius to find inspiration, Manager to know whether the dish pays and, soon, Jobs to hire while looking after the team.",
     titleManager: "Nokime Manager — the cost of the plate",
-    descManager: "Nokime Manager: food cost per portion, ratio, gross margin and floor price for every dish; your purchase prices; the allergen chart; one typical service read in plain words. On your account, with 1,887 products already priced.",
+    descManager: "Nokime Manager: food cost per portion, ratio, gross margin and minimum price for every dish; your purchase prices; the allergen chart; one typical service read in plain words. On your account, with 1,887 products already priced.",
     titleCopius: "Nokime Copius — the illustrated atlas of cooking",
     descCopius: "Copius: 1,895 ingredients, 135 techniques, 45 bases and 68 chefs, drawn and bilingual, each product with its price band, season and pairings. Three versions: free, full, school (coming soon).",
     titleGroup: "The group — Nokime",
@@ -37,7 +37,7 @@ window.NOKIME_I18N = {
 
     whyKicker: "Why everything under one name?", whyS: "A restaurant that trusts one tool takes a second from the same hand.", methodS: "One tool at a time, quiet rather than complete.",
 
-    shotLabel: "The Dishes screen in Nokime Manager: example dishes, their price and what is left per plate", shotCap: "The example menu: for each dish, its floor, its price, and what is left for you.",
+    shotLabel: "The Dishes screen in Nokime Manager: example dishes, their price and what is left per plate", shotCap: "The example menu: for each dish, its minimum price, its price, and what is left for you.",
     cpShotLabel: "The butternut squash page in Nokime Copius: its season, its price and what goes well with it", cpShotCap: "The full version: the butternut squash page, with the products that go well with it.",
     /* home */
     heroEyebrow: "Nokime",
@@ -47,7 +47,7 @@ window.NOKIME_I18N = {
     stat2n: "Nobody for the season?",
     stat3n: "At that price, does the dish pay?",
     mTag: "Free setup", mSub: "The cost of the plate, and what the service does.",
-    mText: "Cost per portion, food-cost ratio, gross margin and floor price for every dish; your purchase prices and yields per product; one typical service — brigade, overheads, break-even — read in plain words. On your account, with Copius’s 1,887 products already priced.",
+    mText: "Cost per portion, food-cost ratio, gross margin and minimum price for every dish; your purchase prices and yields per product; one typical service — brigade, overheads, break-even — read in plain words. On your account, with Copius’s 1,887 products already priced.",
     mLink: "See Nokime Manager",
     cSub: "The illustrated atlas of cooking.",
     cText: "Ingredients, techniques, bases and chefs, drawn and bilingual. Every product with its price band, its season and its pairings, and a lab to test a plate before you cook it.",
