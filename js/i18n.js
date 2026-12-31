@@ -78,7 +78,7 @@ window.NOKIME_I18N = {
     stateKicker: "Where we are.",
     state1: "Nokime Copius is live: a free version with no account, a full version with all the pairings, and one for schools to come.",
     state2: "Nokime Manager is built and open to restaurants.",
-    state3: "Nokime Jobs is coming back soon.",
+    state3: "Nokime Jobs opens soon. You can already join the waiting list.",
     grCta: "Write to us",
 
     /* contact */
@@ -89,13 +89,13 @@ window.NOKIME_I18N = {
     r3t: "Press, partners, the curious", r3p: "For everything else.", r3cta: "Write",
     ctMailLabel: "The address",
     /* Nokime Jobs */
-    navJobs: "Jobs", titleJobs: "Nokime Jobs is coming back soon",
-    descJobs: "Internships, apprenticeships and seasons in hotels and restaurants, with a welcome charter. Meanwhile, see you on Instagram.",
-    jobsT1: "Nokime Jobs ", jobsT2: "is coming back soon.",
-    jobsLead: "Internships, apprenticeships and seasons in hotels and restaurants, with a welcome charter. Meanwhile, see you on Instagram.",
-    jobsCta1: "Follow @nokime.jobs",
+    navJobs: "Jobs", titleJobs: "Nokime Jobs: the waiting list",
+    descJobs: "Internships, apprenticeships and seasons in hotels and restaurants, with a welcome charter. Join the waiting list and we’ll write to you on opening day.",
+    jobsT1: "Nokime Jobs ", jobsT2: "opens soon.",
+    jobsLead: "Internships, apprenticeships and seasons in hotels and restaurants, with a welcome charter. Join the waiting list and we’ll write to you on opening day.",
+    jobsWait: "Join the waiting list", jobsCta1: "Follow @nokime.jobs",
 
-    jTag: "Coming soon", jSub: "Internships, apprenticeships and seasons in hotels and restaurants. Staff wellbeing matters.", jLink: "See Nokime Jobs",
+    jTag: "Coming soon", jSub: "Internships, apprenticeships and seasons in hotels and restaurants. Staff wellbeing matters.",
 
     /* welcome door (home page) */
     ddTitle: "One restaurant, three questions.",
